@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Vconnect\IntegrityChecker\Analysis\Service;
 
-use Vconnect\IntegrityChecker\Analysis\Service\Dependencies\Dependency;
 use Vconnect\IntegrityChecker\Analysis\Service\Dependencies\ScannerPool;
 use Vconnect\IntegrityChecker\Analysis\Service\TopologicalOrder\Graph;
 use Vconnect\IntegrityChecker\Analysis\Service\TopologicalOrder\Kahn;
@@ -82,13 +81,7 @@ class TopologicalOrder implements AnalyzerInterface
 
         /** @var Package $package */
         foreach ($packages as $package) {
-            $dependencyModel = new Dependency();
-
-            foreach ($this->scanners as $scanner) {
-                $dependencyModel->mergeDependencies($scanner->lookupDependencies($package));
-            }
-
-            $dependencies = $dependencyModel->getHardDependencies();
+            $dependencies = $this->scanners->lookupDependencies($package)->getHardDependencies();
             $dependencies = array_unique(
                 array_merge(
                     $dependencies,

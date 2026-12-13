@@ -14,6 +14,7 @@ use Vconnect\IntegrityChecker\Analysis\Service\Dependencies\Scanner\QueueConfig;
 use Vconnect\IntegrityChecker\Analysis\Service\Dependencies\Scanner\Routes;
 use Vconnect\IntegrityChecker\Analysis\Service\Dependencies\Scanner\XmlConfigFiles;
 use Vconnect\IntegrityChecker\Analysis\Service\Dependencies\ScannerPool;
+use Vconnect\IntegrityChecker\Application\Framework\Events\Manager;
 
 /**
  * Integration test: ScannerPool is wired via DI with every scanner implementation,
@@ -77,10 +78,34 @@ class ScannerPoolIntegrationTest extends SandboxIntegrationTestCase
         $this->assertSame($base, $results[XmlConfigFiles::class]['hard']);
         $this->assertSame($base, $results[DbSchema::class]['hard']);
         $this->assertSame(['mage-os/module-mysql-mq'], $results[QueueConfig::class]['hard']);
-        $this->assertSame($base, $results[GraphQlSchema::class]['hard']);
-        $this->assertSame($base, $results[GraphQlSchema::class]['soft']);
+        // Dependent declares no declarer of BaseType: resolved after the scan, see testLookupDependenciesResolvesPendingGraphQlTypesAfterTheScan()
+        $this->assertSame([], $results[GraphQlSchema::class]['hard']);
+        $this->assertSame([], $results[GraphQlSchema::class]['soft']);
         $this->assertSame($base, $results[DbDDL::class]['hard'], 'needs PhpFiles observers');
         $this->assertSame($base, $results[Routes::class]['hard'], 'needs PhpFiles observers');
         $this->assertSame($base, $results[Layouts::class]['hard']);
+    }
+
+    /**
+     * lookupDependencies() runs every scanner and then the after-scan event, where the GraphQL types the
+     * package does not declare a declarer for are resolved against all scanners' findings.
+     */
+    public function testLookupDependenciesResolvesPendingGraphQlTypesAfterTheScan(): void
+    {
+        /** @var ScannerPool $pool */
+        $pool = $this->container->get(ScannerPool::class);
+        $dependent = $this->getFixturePackage(self::FIXTURE_DEPENDENT);
+
+        $this->assertContains(self::FIXTURE_BASE, $pool->lookupDependencies($dependent)->getHardDependencies());
+
+        // Only the GraphQL scanner plus the event: BaseType is declared by Base (@doc) and Dependent.
+        /** @var GraphQlSchema $scanner */
+        $scanner = $this->container->get(GraphQlSchema::class);
+        $graphQlOnly = new ScannerPool([$scanner], $this->container->get(Manager::class));
+
+        $this->assertSame([self::FIXTURE_BASE], array_values($graphQlOnly->lookupDependencies($dependent)->getHardDependencies()));
+        $base = $graphQlOnly->lookupDependencies($this->getFixturePackage(self::FIXTURE_BASE));
+        $this->assertSame([], $base->getHardDependencies(), 'Base owns BaseType: no dependency on Dependent');
+        $this->assertSame([], $base->getSoftDependencies());
     }
 }

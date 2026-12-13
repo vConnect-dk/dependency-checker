@@ -23,7 +23,7 @@ use Vconnect\IntegrityChecker\Analysis\Service\Dependencies\Scanner\XmlConfigFil
  *  - XmlConfigFiles (di.xml / extension_attributes / system.xml)
  *  - QueueConfig    (queue_consumer.xml connection=db + handler resolution paths)
  *  - Layouts        (layout block class / template from Base)
- *  - GraphQlSchema   (extending a Base type = soft, using it in a field = hard)
+ *  - GraphQlSchema   (undeclared Base type left to the after-scan resolution)
  *  - Routes         (getUrl() to a Base route = hard)
  *  - DbDDL          (getTable() usage collected during PhpFiles event observers)
  */
@@ -200,14 +200,16 @@ class SandboxScannersIntegrationTest extends SandboxIntegrationTestCase
         );
     }
 
-    public function testGraphQlSchemaDetectsBaseTypeOwnershipOnDependent(): void
+    public function testGraphQlSchemaLeavesUndeclaredTypesToTheAfterScanResolution(): void
     {
         /** @var GraphQlSchema $scanner */
         $scanner = $this->container->get(GraphQlSchema::class);
 
+        // Dependent extends and uses BaseType but declares no declarer of it: nothing yet, resolved by the
+        // ScannerPool after-scan event (ScannerPoolIntegrationTest).
         $dependent = $scanner->lookupDependencies($this->getFixturePackage(self::FIXTURE_DEPENDENT));
-        $this->assertSame([self::FIXTURE_BASE], $this->softDeps($dependent), 'Dependent extends BaseType');
-        $this->assertSame([self::FIXTURE_BASE], $this->hardDeps($dependent), 'DependentOutput.base uses BaseType');
+        $this->assertSame([], $this->softDeps($dependent));
+        $this->assertSame([], $this->hardDeps($dependent));
 
         // Base owns BaseType: the extension in Dependent must not make Base depend on Dependent.
         $base = $scanner->lookupDependencies($this->getFixturePackage(self::FIXTURE_BASE));

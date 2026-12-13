@@ -41,11 +41,7 @@ class Dependencies implements AnalyzerInterface
                 continue;
             }
 
-            $dependencyModel = new Dependency();
-            foreach ($this->scanners as $scanner) {
-                $dependencyModel->mergeDependencies($scanner->lookupDependencies($package));
-            }
-            yield $this->compareDependencies($package, $dependencyModel);
+            yield $this->compareDependencies($package, $this->scanners->lookupDependencies($package));
         }
     }
 
