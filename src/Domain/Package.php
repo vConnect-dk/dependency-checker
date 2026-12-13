@@ -224,7 +224,7 @@ class Package
      */
     public function getFilesTree(): Dot|array
     {
-        if (!$this->filesTree) {
+        if (!$this->filesTree instanceof Dot) {
             $packageFiles = [];
             $iterator = new \CallbackFilterIterator(
                 new \RecursiveIteratorIterator(
@@ -254,15 +254,15 @@ class Package
      */
     private function getComposerJson(): Json
     {
-        if ($this->composerJson) {
+        if ($this->composerJson instanceof Json) {
             return $this->composerJson;
         }
 
-        if ($file = $this->getFile('composer.json')) {
+        if (($file = $this->getFile('composer.json')) instanceof FileInfo) {
             $this->composerJson = new Json($file->getPathname());
         }
 
-        if (!$this->composerJson) {
+        if (!$this->composerJson instanceof Json) {
             foreach ($this->getFiles() as $file) {
                 if ($file->getFilename() === 'composer.json') {
                     $this->composerJson = new Json($file->getPathname());
@@ -271,7 +271,7 @@ class Package
             }
         }
 
-        if (!$this->composerJson) {
+        if (!$this->composerJson instanceof Json) {
             throw new FileNotFoundException('composer.json', $this->path);
         }
 
@@ -297,9 +297,7 @@ class Package
     public function getClassReferenceByPath(FileInfo $file): string
     {
         $cacheKey = $file->getPathname();
-        if (!isset($this->loadedFileClasses[$cacheKey])) {
-            $this->loadedFileClasses[$cacheKey] = $this->fileClassScanner->getClassName($file);
-        }
+        $this->loadedFileClasses[$cacheKey] ??= $this->fileClassScanner->getClassName($file);
         return $this->loadedFileClasses[$cacheKey];
     }
 }

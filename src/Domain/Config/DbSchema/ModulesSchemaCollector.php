@@ -32,9 +32,7 @@ class ModulesSchemaCollector
      */
     private function getMap(): array
     {
-        if ($this->schemaModuleRelationsMap === null) {
-            $this->schemaModuleRelationsMap = $this->collectRelations();
-        }
+        $this->schemaModuleRelationsMap ??= $this->collectRelations();
 
         return $this->schemaModuleRelationsMap;
     }
@@ -81,7 +79,7 @@ class ModulesSchemaCollector
                 $candidates,
                 $tableName,
                 $tableDefinition,
-                PackagesRegistry::MAGENTO_LIBRARY
+                $this->packagesRegistry->resolvePackageName(PackagesRegistry::MAGENTO_LIBRARY)
             );
         }
 

@@ -124,7 +124,7 @@ class LayoutFileScanner
     private function getLayoutHandleDependency(string $area, string $handle): ?string
     {
         $routePath = str_replace('_', '/', $handle);
-        return $this->routeMapper->getDependencyByRouteParams($routePath, $area);
+        return $this->routeMapper->getDependencyByRouteParams($routePath, area: $area);
     }
 
     private function getLayoutDependencyFromFileName(array &$deps, string $basename, string $area): void
@@ -132,8 +132,8 @@ class LayoutFileScanner
         $parts = explode('_', $basename, 3);
         $originalRoute = implode('/', $parts);
         $reducedRoute = implode('/', array_slice($parts, 0, count($parts) - 1));
-        $dependency = $this->routeMapper->getDependencyByRouteParams($originalRoute, $area)
-            ?: $this->routeMapper->getDependencyByRouteParams($reducedRoute, $area);
+        $dependency = $this->routeMapper->getDependencyByRouteParams($originalRoute, area: $area)
+            ?: $this->routeMapper->getDependencyByRouteParams($reducedRoute, area: $area);
         if ($dependency) {
             $deps[DependencyInterface::TYPE_SOFT][$dependency] = true;
         }

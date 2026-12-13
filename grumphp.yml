@@ -18,7 +18,8 @@ grumphp:
     rector:
       config: rector.php
       triggered_by: [ 'php' ]
-      ignore_patterns: [ '#^\.phpstorm\.meta\.php$#' ]
+      # same scope as withPaths() in rector.php: GrumPHP passes file paths explicitly, which overrides it
+      ignore_patterns: [ "#^tests/#", '#^\.phpstorm\.meta\.php$#' ]
       clear_cache: false
       no_diffs: false
     laravel_pint:

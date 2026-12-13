@@ -10,20 +10,24 @@ use Vconnect\IntegrityChecker\Analysis\Service\Dependencies\Scanner\Dependencies
 class ScannerPool implements \IteratorAggregate
 {
     /**
-     * @param DependenciesScannerInterface[] $scanners
+     * @var DependenciesScannerInterface[]
      */
-    public function __construct(
-        private readonly array $scanners = []
-    ) {
-        foreach ($this->scanners as $scanner) {
+    private readonly array $scanners;
+
+    /**
+     * @param array<mixed> $scanners scanners from the DI configuration, validated here
+     */
+    public function __construct(array $scanners = [])
+    {
+        foreach ($scanners as $scanner) {
             if (!$scanner instanceof DependenciesScannerInterface) {
                 throw new \InvalidArgumentException('All scanners must implement DependenciesScannerInterface');
             }
         }
+        $this->scanners = $scanners;
     }
 
     /**
-     * @return Traversable|DependenciesScannerInterface[]
      * @noinspection PhpDocSignatureInspection
      */
     public function getIterator(): Traversable

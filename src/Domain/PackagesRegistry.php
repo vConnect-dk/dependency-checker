@@ -14,6 +14,11 @@ class PackagesRegistry
     public const MAGENTO_LIBRARY = 'magento/framework';
 
     private array $packagesNamespaceMap = [];
+
+    /**
+     * @var array<string, string> replaced package name => installed package name
+     */
+    private array $replacedPackagesMap = [];
     private ?array $topologicalSort = null;
     private readonly Topological $topologicalSorter;
 
@@ -70,9 +75,7 @@ class PackagesRegistry
 
     public function getTopologicallySortedCorePackages(): array
     {
-        if ($this->topologicalSort === null) {
-            $this->topologicalSort = $this->topologicalSorter->getTopologicallyOrderedMagentoPackages();
-        }
+        $this->topologicalSort ??= $this->topologicalSorter->getTopologicallyOrderedMagentoPackages();
 
         return $this->topologicalSort;
     }
@@ -91,6 +94,11 @@ class PackagesRegistry
         foreach ($packages as $package) {
             foreach ($package->getPackageNamespaces() as $namespace) {
                 $this->packagesNamespaceMap[$namespace] = $package->getName();
+            }
+            foreach ($package->getComposerReplacePackages() as $replacedPackage) {
+                if ($this->isReplacement($package, $replacedPackage)) {
+                    $this->replacedPackagesMap[$replacedPackage] ??= $package->getName();
+                }
             }
         }
 
@@ -133,6 +141,67 @@ class PackagesRegistry
         }
 
         return null;
+    }
+
+    /**
+     * Installed packages the package declares as dependencies: composer require (without require-dev), resolved
+     * through replace (magento/framework => mage-os/framework), plus module.xml sequence mapped to packages.
+     * Dependencies that are not installed keep their declared composer name; unknown modules are skipped.
+     *
+     * @return string[]
+     */
+    public function getDeclaredDependencies(Package $package): array
+    {
+        $composerDependencies = $this->resolveDeclaredPackages($package->getComposerRequirePackages(false));
+        $moduleXmlDependencies = array_map(
+            fn (string $moduleName): ?string => $this->getPackageNameByNamespace(str_replace('_', '\\', $moduleName)),
+            $package->getModuleXmlDependencies()
+        );
+
+        return array_values(array_unique(array_filter(array_merge($composerDependencies, $moduleXmlDependencies))));
+    }
+
+    /**
+     * Resolve declared composer package names to installed package names, see resolvePackageName().
+     *
+     * @param string[] $declaredPackages
+     * @return array<string, string> declared package name => installed package name
+     */
+    public function resolveDeclaredPackages(array $declaredPackages): array
+    {
+        $resolved = [];
+        foreach ($declaredPackages as $declaredPackage) {
+            $resolved[$declaredPackage] = $this->resolvePackageName($declaredPackage);
+        }
+
+        return $resolved;
+    }
+
+    /**
+     * Resolve a package name to the installed package: itself if installed, otherwise the package that
+     * replaces it (e.g. magento/framework => mage-os/framework). Unknown names are returned unchanged.
+     */
+    public function resolvePackageName(string $packageName): string
+    {
+        $packages = $this->getAllPackages();
+        if (isset($packages[$packageName])) {
+            return $packageName;
+        }
+
+        return $this->replacedPackagesMap[$packageName] ?? $packageName;
+    }
+
+    /**
+     * A replaced magento/* package counts only for a known distribution fork, not for packages that replace
+     * magento/* packages to remove them (yireo/magento2-replace-*). Other replaces count as declared.
+     */
+    private function isReplacement(Package $package, string $replacedPackage): bool
+    {
+        if (!str_starts_with($replacedPackage, MagentoDistributions::MAGENTO_VENDOR . '/')) {
+            return true;
+        }
+
+        return MagentoDistributions::getOriginalName($package) === $replacedPackage;
     }
 
     public function getPackage(string $packageName): ?Package

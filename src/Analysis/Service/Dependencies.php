@@ -8,6 +8,7 @@ use Vconnect\IntegrityChecker\Analysis\Data\Dependencies\Result;
 use Vconnect\IntegrityChecker\Analysis\Service\Dependencies\Dependency;
 use Vconnect\IntegrityChecker\Analysis\Service\Dependencies\DependencyInterface;
 use Vconnect\IntegrityChecker\Analysis\Service\Dependencies\ScannerPool;
+use Vconnect\IntegrityChecker\Domain\MagentoDistributions;
 use Vconnect\IntegrityChecker\Domain\Package;
 use Vconnect\IntegrityChecker\Domain\PackagesRegistry;
 use Vconnect\IntegrityChecker\Exception\FileNotFoundException;
@@ -90,27 +91,21 @@ class Dependencies implements AnalyzerInterface
     /**
      * Compare found dependencies with dependencies in composer.json.
      *
-     *
+     * Scanners report installed package names. Declared names are resolved to installed names first, so a
+     * package that replaces the declared one satisfies it, as in Composer (on Mage-OS, a declared
+     * "magento/framework" is satisfied by the installed "mage-os/framework"). require-dev counts as declared, so
+     * a dependency used only by dev code (e.g. tests) is not reported as missing.
      */
     private function compareComposerDependencies(Package $package, Dependency $dependencies): array
     {
-        $composerDeps[DependencyInterface::TYPE_HARD] = $package->getComposerRequirePackages();
-        $composerDeps[DependencyInterface::TYPE_SOFT] = $package->getComposerSuggestPackages();
-        $dependenciesPackages[DependencyInterface::TYPE_SOFT] = $this->deleteRedundantSoftDeps(
-            $dependencies->getSoftDependencies(),
-            $composerDeps[DependencyInterface::TYPE_HARD]
-        );
-        $dependenciesPackages[DependencyInterface::TYPE_HARD] =
-            $dependencies->getHardDependencies();
+        $declaredHard = $this->packagesRegistry->resolveDeclaredPackages($package->getComposerRequirePackages(withDev: true));
+        $declaredSoft = $this->packagesRegistry->resolveDeclaredPackages($package->getComposerSuggestPackages());
 
-        $result[DependencyInterface::TYPE_SOFT] = array_diff(
-            $dependenciesPackages[DependencyInterface::TYPE_SOFT],
-            $composerDeps[DependencyInterface::TYPE_SOFT]
+        $missingSoft = array_diff(
+            $this->deleteRedundantSoftDeps($dependencies->getSoftDependencies(), $declaredHard),
+            $declaredSoft
         );
-        $result[DependencyInterface::TYPE_HARD] = array_diff(
-            $dependenciesPackages[DependencyInterface::TYPE_HARD],
-            $composerDeps[DependencyInterface::TYPE_HARD]
-        );
+        $missingHard = array_diff($dependencies->getHardDependencies(), $declaredHard);
 
         $allDependencies = array_merge(
             $dependencies->getSoftDependencies(),
@@ -118,17 +113,43 @@ class Dependencies implements AnalyzerInterface
         );
 
         /* Covering case if soft dependency is declared in a require section - that's OK */
-        $excessiveHardDeps = array_diff(
-            $composerDeps[DependencyInterface::TYPE_HARD],
-            $allDependencies
-        );
-        $excessiveSoftDeps = array_diff(
-            $composerDeps[DependencyInterface::TYPE_SOFT],
-            $dependencies->getSoftDependencies(),
-        );
-        $result[DependencyInterface::TYPE_EXCESSIVE] = array_unique(array_merge($excessiveHardDeps, $excessiveSoftDeps));
+        $excessiveHardDeps = array_keys(array_diff($declaredHard, $allDependencies));
+        $excessiveSoftDeps = array_keys(array_diff($declaredSoft, $dependencies->getSoftDependencies()));
 
-        return $result;
+        return [
+            DependencyInterface::TYPE_SOFT => $this->toSuggestedPackageNames($package, $missingSoft),
+            DependencyInterface::TYPE_HARD => $this->toSuggestedPackageNames($package, $missingHard),
+            DependencyInterface::TYPE_EXCESSIVE => array_values(
+                array_unique(array_merge($excessiveHardDeps, $excessiveSoftDeps))
+            ),
+        ];
+    }
+
+    /**
+     * Missing dependencies on Magento packages are reported by their portable magento/* name, which works on
+     * Magento Open Source and on Mage-OS (its packages replace magento/*). A Magento fork itself (Mage-OS core
+     * development) declares its sibling forks by their installed names, so it gets installed names.
+     *
+     * @param string[] $installedPackages
+     * @return string[]
+     */
+    private function toSuggestedPackageNames(Package $package, array $installedPackages): array
+    {
+        if (MagentoDistributions::isFork($package)) {
+            return $installedPackages;
+        }
+
+        return array_map(
+            fn (string $installedPackage): string => $this->getOriginalName($installedPackage) ?? $installedPackage,
+            $installedPackages
+        );
+    }
+
+    private function getOriginalName(string $packageName): ?string
+    {
+        $package = $this->packagesRegistry->getPackage($packageName);
+
+        return $package instanceof Package ? MagentoDistributions::getOriginalName($package) : null;
     }
 
     /**

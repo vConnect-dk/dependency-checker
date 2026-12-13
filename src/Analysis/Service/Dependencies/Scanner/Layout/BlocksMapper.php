@@ -6,6 +6,7 @@ namespace Vconnect\IntegrityChecker\Analysis\Service\Dependencies\Scanner\Layout
 
 use Vconnect\IntegrityChecker\Domain\MagentoArea;
 use Vconnect\IntegrityChecker\Domain\PackagesRegistry;
+use Vconnect\IntegrityChecker\Domain\MagentoDistributions;
 use Vconnect\IntegrityChecker\Domain\Package;
 
 class BlocksMapper
@@ -41,9 +42,7 @@ class BlocksMapper
 
     private function getMap(): array
     {
-        if ($this->map === null) {
-            $this->map = $this->scanLayouts();
-        }
+        $this->map ??= $this->scanLayouts();
 
         return $this->map;
     }
@@ -114,19 +113,17 @@ class BlocksMapper
 
     private function reduceDependencies(string $area, array $modules): string
     {
-        if (isset($modules[self::DEFAULT_DEPENDENCY[$area]])) {
-            return self::DEFAULT_DEPENDENCY[$area];
+        $defaultDependency = $this->packagesRegistry->resolvePackageName(self::DEFAULT_DEPENDENCY[$area]);
+        if (isset($modules[$defaultDependency])) {
+            return $defaultDependency;
         }
 
         $modulesDependencies = [];
         foreach (array_keys($modules) as $module) {
             $package = $this->packagesRegistry->getPackage($module);
-            $modulesDependencies[$module] = array_unique(
-                array_merge(
-                    $this->getModuleXmlDependencies($package),
-                    $package->getComposerRequirePackages(false)
-                )
-            );
+            $modulesDependencies[$module] = $package instanceof Package
+                ? $this->packagesRegistry->getDeclaredDependencies($package)
+                : [];
         }
 
         uasort($modulesDependencies, fn ($a, $b): int => count($a) <=> count($b));
@@ -141,20 +138,15 @@ class BlocksMapper
 
         $magentoOnlyModules = array_filter(
             $modules,
-            fn (string $module): bool => str_starts_with($module, 'magento/')
+            function (string $module): bool {
+                $package = $this->packagesRegistry->getPackage($module);
+
+                return $package instanceof Package && MagentoDistributions::isCorePackage($package);
+            }
         ) ?: null;
         $deps = $magentoOnlyModules ?? $modules;
 
         return current($deps);
     }
 
-    private function getModuleXmlDependencies(?Package $package): array
-    {
-        return array_map(
-            fn (string $moduleName): ?string => $this->packagesRegistry->getPackageNameByNamespace(
-                str_replace('_', '\\', $moduleName)
-            ),
-            $package?->getModuleXmlDependencies() ?? []
-        );
-    }
 }

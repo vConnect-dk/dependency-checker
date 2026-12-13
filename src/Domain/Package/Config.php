@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Vconnect\IntegrityChecker\Domain\Package;
 
 use Vconnect\IntegrityChecker\Application\Filesystem\Data\FileInfo;
+use Vconnect\IntegrityChecker\Domain\MagentoDistributions;
 use Vconnect\IntegrityChecker\Domain\Package;
 use Vconnect\IntegrityChecker\Domain\Package\Config\DbSchema;
 use Vconnect\IntegrityChecker\Domain\Package\Config\ModuleXml;
@@ -47,14 +48,14 @@ class Config
 
     public function getDbSchema(): DbSchema
     {
-        if ($this->dbSchema) {
+        if ($this->dbSchema instanceof DbSchema) {
             return $this->dbSchema;
         }
 
         $content = null;
         $file = $this->package->getFile(self::DB_SCHEMA);
 
-        if ($file) {
+        if ($file instanceof FileInfo) {
             $content = new \DOMDocument();
             $content->loadXML($file->getContents());
         }
@@ -66,7 +67,7 @@ class Config
 
     public function getQueueConfig(): Queue
     {
-        if (!$this->queue) {
+        if (!$this->queue instanceof Queue) {
             $this->queue = new Queue(
                 $this->package->getFile(self::QUEUE_COMMUNICATION),
                 $this->package->getFile(self::QUEUE_CONSUMER),
@@ -83,13 +84,13 @@ class Config
      */
     public function getModuleXml(): ModuleXml
     {
-        if ($this->moduleXml) {
+        if ($this->moduleXml instanceof ModuleXml) {
             return $this->moduleXml;
         }
 
         $file = $this->package->getFile(self::MODULE_XML);
 
-        if (!$file) {
+        if (!$file instanceof FileInfo) {
             throw new FileNotFoundException(self::MODULE_XML, $this->package->getPath());
         }
 
@@ -113,7 +114,7 @@ class Config
     {
         $this->diConfig = [];
 
-        if ($this->package->getName() === PackagesRegistry::MAGENTO_LIBRARY) {
+        if (MagentoDistributions::getOriginalName($this->package) === PackagesRegistry::MAGENTO_LIBRARY) {
             $this->diConfig = $this->rootConfig->getRootDiXml();
             return;
         }
@@ -132,14 +133,14 @@ class Config
 
     public function getSystemXmlConfig(): \DOMDocument
     {
-        if ($this->systemXml) {
+        if ($this->systemXml instanceof \DOMDocument) {
             return $this->systemXml;
         }
 
         $file = $this->package->getFile(self::ADMIN_UI);
         $dom = new \DOMDocument();
 
-        if ($file) {
+        if ($file instanceof FileInfo) {
             $dom->loadXML($file->getContents());
         }
 
@@ -150,14 +151,14 @@ class Config
 
     public function getExtensionAttributes(): \DOMDocument
     {
-        if ($this->extensionAttributes) {
+        if ($this->extensionAttributes instanceof \DOMDocument) {
             return $this->extensionAttributes;
         }
 
         $file = $this->package->getFile(self::EXT_ATR);
         $dom = new \DOMDocument();
 
-        if ($file) {
+        if ($file instanceof FileInfo) {
             $dom->loadXML($file->getContents());
         }
         $this->extensionAttributes = $dom;

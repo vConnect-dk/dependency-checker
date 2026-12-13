@@ -9,6 +9,7 @@ use GraphQL\Language\Parser;
 use GraphQL\Type\Definition\Type;
 use Vconnect\IntegrityChecker\Domain\GraphQlSchema\GraphQlReader;
 use Vconnect\IntegrityChecker\Domain\PackagesRegistry;
+use Vconnect\IntegrityChecker\Domain\Package;
 
 class SchemaDefinitionOwnerMapper
 {
@@ -40,9 +41,7 @@ class SchemaDefinitionOwnerMapper
 
     private function getOwner(string $definitionType): ?string
     {
-        if ($this->ownersMap === null) {
-            $this->ownersMap = $this->collectOwners();
-        }
+        $this->ownersMap ??= $this->collectOwners();
 
         return $this->ownersMap[$definitionType] ?? null;
     }
@@ -52,15 +51,51 @@ class SchemaDefinitionOwnerMapper
         $allTypes = $this->schemaReader->getAllGraphQlTypesDefinitions();
         $ownersMapping = [];
         foreach ($allTypes as $type => $definitions) {
-            $candidates = new \SplPriorityQueue();
+            $priorities = [];
             foreach ($definitions as $package => $definition) {
-                $candidates->insert($package, $this->prioritizeCandidate($definition, $package));
+                $priorities[$package] = (int) $this->prioritizeCandidate($definition, $package);
             }
 
-            $ownersMapping[$type] = $candidates->top();
+            $topPriority = max($priorities);
+            $topCandidates = array_keys(array_filter($priorities, fn (int $priority): bool => $priority === $topPriority));
+            $ownersMapping[$type] = $this->resolveTie($topCandidates);
         }
 
         return $ownersMapping;
+    }
+
+    /**
+     * Several packages declare the type with the same priority: the owner is the candidate the others
+     * depend on (composer.json require or module.xml sequence). Otherwise the first declaration wins,
+     * so the result does not depend on SplPriorityQueue ordering of equal priorities.
+     *
+     * @param string[] $candidates
+     */
+    private function resolveTie(array $candidates): string
+    {
+        if (count($candidates) === 1) {
+            return $candidates[0];
+        }
+
+        foreach ($candidates as $candidate) {
+            foreach ($candidates as $other) {
+                if ($other !== $candidate && in_array($candidate, $this->getDeclaredDependencies($other), true)) {
+                    return $candidate;
+                }
+            }
+        }
+
+        return $candidates[0];
+    }
+
+    /**
+     * @return string[]
+     */
+    private function getDeclaredDependencies(string $packageName): array
+    {
+        $package = $this->packagesRegistry->getPackage($packageName);
+
+        return $package instanceof Package ? $this->packagesRegistry->getDeclaredDependencies($package) : [];
     }
 
     private function prioritizeCandidate(
@@ -87,7 +122,6 @@ class SchemaDefinitionOwnerMapper
             $this->isInterfaceWithTypeResolver(...),
             $this->hasInterfaceImplementation(...),
             $this->hasDescription(...),
-            fn (string $package, array $parsedAST): int => 1
         ];
     }
 

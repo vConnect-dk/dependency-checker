@@ -1,5 +1,5 @@
-# Extends BaseType -> soft dependency via GraphQlSchema scanner
-type BaseType @doc(description="Extended by dependent") {
+# Extends BaseType (adds a field, no @doc) -> soft dependency via GraphQlSchema scanner
+type BaseType {
     extra: String
 }
 

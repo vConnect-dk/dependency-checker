@@ -12,7 +12,6 @@ use Vconnect\IntegrityChecker\Analysis\Service\Dependencies\Scanner\Layouts;
 use Vconnect\IntegrityChecker\Analysis\Service\Dependencies\Scanner\PhpFiles;
 use Vconnect\IntegrityChecker\Analysis\Service\Dependencies\Scanner\QueueConfig;
 use Vconnect\IntegrityChecker\Analysis\Service\Dependencies\Scanner\Routes;
-use Vconnect\IntegrityChecker\Analysis\Service\Dependencies\Scanner\ScannerResult\ScannerResultInterface;
 use Vconnect\IntegrityChecker\Analysis\Service\Dependencies\Scanner\XmlConfigFiles;
 use Vconnect\IntegrityChecker\Analysis\Service\Dependencies\ScannerPool;
 
@@ -52,24 +51,36 @@ class ScannerPoolIntegrationTest extends SandboxIntegrationTestCase
         );
     }
 
-    public function testEachScannerRunsAgainstSandboxDependentPackage(): void
+    /**
+     * DbDDL and Routes read data collected by observers during the PhpFiles scan, so they only work
+     * when the pool runs PhpFiles first. Running the pool in DI order must give every scanner its result.
+     */
+    public function testPoolOrderFeedsObserverBasedScannersOnSandboxDependentPackage(): void
     {
         $package = $this->getFixturePackage(self::FIXTURE_DEPENDENT);
 
         /** @var ScannerPool $pool */
         $pool = $this->container->get(ScannerPool::class);
 
-        $ran = [];
+        $results = [];
         foreach ($pool as $scanner) {
             $result = $scanner->lookupDependencies($package);
-            $this->assertInstanceOf(
-                ScannerResultInterface::class,
-                $result,
-                $scanner::class . ' must return ScannerResultInterface'
-            );
-            $ran[] = $scanner::class;
+            $results[$scanner::class] = [
+                'hard' => $this->hardDeps($result),
+                'soft' => $this->softDeps($result),
+            ];
         }
 
-        $this->assertSame(self::EXPECTED_SCANNERS, $ran);
+        $base = [self::FIXTURE_BASE];
+        $this->assertSame(['mage-os/framework', self::FIXTURE_BASE], $results[PhpFiles::class]['hard']);
+        $this->assertSame($base, $results[PhpFiles::class]['soft'], 'plugin on Base service');
+        $this->assertSame($base, $results[XmlConfigFiles::class]['hard']);
+        $this->assertSame($base, $results[DbSchema::class]['hard']);
+        $this->assertSame(['mage-os/module-mysql-mq'], $results[QueueConfig::class]['hard']);
+        $this->assertSame($base, $results[GraphQlSchema::class]['hard']);
+        $this->assertSame($base, $results[GraphQlSchema::class]['soft']);
+        $this->assertSame($base, $results[DbDDL::class]['hard'], 'needs PhpFiles observers');
+        $this->assertSame($base, $results[Routes::class]['hard'], 'needs PhpFiles observers');
+        $this->assertSame($base, $results[Layouts::class]['hard']);
     }
 }

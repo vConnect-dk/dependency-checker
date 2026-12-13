@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Vconnect\IntegrityChecker\Domain\Package\SortOrder;
 
+use Vconnect\IntegrityChecker\Domain\MagentoDistributions;
 use Vconnect\IntegrityChecker\Domain\Package;
 use Vconnect\IntegrityChecker\Domain\PackagesRegistry;
 use Vconnect\IntegrityChecker\Exception\FileNotFoundException;
@@ -18,7 +19,9 @@ class Topological
     {
         $packages = [];
         foreach ($this->packagesRegistry->getAllPackages() as $package) {
-            if (str_starts_with($package->getName(), 'magento/module')) {
+            if ($package->getPackageType() === Package::MAGENTO_PACKAGE_TYPE
+                && MagentoDistributions::isCorePackage($package)
+            ) {
                 $packages[] = $package;
             }
         }
@@ -32,9 +35,7 @@ class Topological
         $counters = [];
 
         foreach ($graph as $node => $dependencies) {
-            if (!isset($counters[$node])) {
-                $counters[$node] = 0;
-            }
+            $counters[$node] ??= 0;
 
             foreach ($dependencies as $dependency) {
                 $counters[$dependency] = ($counters[$dependency] ?? 0) + 1;
@@ -88,9 +89,7 @@ class Topological
         $graph = [];
         foreach ($packages as $package) {
             $packageName = $package->getConfig()->getModuleXml()->getModuleName();
-            if (!isset($graph[$packageName])) {
-                $graph[$packageName] = [];
-            }
+            $graph[$packageName] ??= [];
 
             $dependencies = $package->getModuleXmlDependencies();
             foreach ($dependencies as $dependency) {

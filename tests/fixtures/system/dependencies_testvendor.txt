@@ -1,27 +1,24 @@
 ------------------------------------------------------------
-Package testvendor/clean has defect(s).
-Missed dependencies in composer.json
-Require:
-	"mage-os/framework": "*",
-
-------------------------------------------------------------
 Package testvendor/dependent has defect(s).
 Missed dependencies in composer.json
 Require:
-	"mage-os/framework": "*",
+	"magento/framework": "*",
 	"testvendor/base": "*",
 	"magento/module-mysql-mq": "*",
 
 Missed dependencies in etc/module.xml
 	<module name="TestVendor_Base"/>
+	<module name="Magento_MysqlMq"/>
 
 ------------------------------------------------------------
 Package testvendor/base has defect(s).
 Missed dependencies in composer.json
 Suggest:
-	"testvendor/dependent": "*",
-	"mage-os/module-theme": "*",
+	"magento/module-theme": "*",
 Require:
-	"mage-os/framework": "*",
+	"magento/framework": "*",
 	"magento/module-mysql-mq": "*",
+
+Missed dependencies in etc/module.xml
+	<module name="Magento_MysqlMq"/>
 

@@ -106,11 +106,11 @@ class ConfigAnalysis
             }
 
             if ($consumer['connection'] === 'amqp') {
-                $dependencies[] = self::AMPQ_EXTENSION;
+                $dependencies[] = $this->packagesRegistry->resolvePackageName(self::AMPQ_EXTENSION);
             }
 
             if ($consumer['connection'] === 'db') {
-                $dependencies[] = self::MYSQLMQ_EXTENSION;
+                $dependencies[] = $this->packagesRegistry->resolvePackageName(self::MYSQLMQ_EXTENSION);
             }
         }
 
@@ -133,11 +133,11 @@ class ConfigAnalysis
                 }
 
                 if ($connection['name'] === 'amqp') {
-                    $dependencies[] = self::AMPQ_EXTENSION;
+                    $dependencies[] = $this->packagesRegistry->resolvePackageName(self::AMPQ_EXTENSION);
                 }
 
                 if ($connection['name'] === 'db') {
-                    $dependencies[] = self::MYSQLMQ_EXTENSION;
+                    $dependencies[] = $this->packagesRegistry->resolvePackageName(self::MYSQLMQ_EXTENSION);
                 }
             }
         }

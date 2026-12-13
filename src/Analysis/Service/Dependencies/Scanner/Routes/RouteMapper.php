@@ -130,13 +130,11 @@ class RouteMapper
 
     public function getDependencyByRouteParams(string $path, ?string $phpFilePath = null, ?string $area = null): ?string
     {
-        if ($area) {
-            $area = MagentoArea::from($area)->value;
-        }
+        $magentoArea = $area ? MagentoArea::tryFrom($area) : null;
         if ($phpFilePath && str_contains($path, '*')) {
-            return $this->processWildcardUrl($path, $phpFilePath, $area);
+            return $this->processWildcardUrl($path, $phpFilePath, $magentoArea);
         }
-        return $this->processStandardUrl($path, $area);
+        return $this->processStandardUrl($path, $magentoArea);
     }
 
     private function processWildcardUrl(string $urlPath, string $filePath, ?MagentoArea $area): ?string
@@ -203,7 +201,7 @@ class RouteMapper
     public function getDependency(string $routePath, ?MagentoArea $area): ?string
     {
         $routePath = strtolower($routePath);
-        $areas = $area ? [$area->value] : self::AREAS;
+        $areas = $area instanceof MagentoArea ? [$area->value] : self::AREAS;
 
         foreach ($areas as $area) {
             if ($this->getActionsMap()[$area]->has($routePath)) {
@@ -245,9 +243,7 @@ class RouteMapper
             $routerId = self::ROUTER_AREA_TYPES[(string)$router['id']];
             foreach ($router->xpath('route') as $route) {
                 $routeId = (string)$route['id'];
-                if (!isset($this->routers[$routerId][$routeId])) {
-                    $this->routers[$routerId][$routeId] = [];
-                }
+                $this->routers[$routerId][$routeId] ??= [];
                 if (!in_array($module, $this->routers[$routerId][$routeId])) {
                     $this->routers[$routerId][$routeId][] = $module;
                 }

@@ -28,12 +28,12 @@ class Queue
 
     public function getCommunication(): Communication
     {
-        if ($this->communicationConfig) {
+        if ($this->communicationConfig instanceof Communication) {
             return $this->communicationConfig;
         }
 
         $config = null;
-        if ($this->communication) {
+        if ($this->communication instanceof FileInfo) {
             $config = new \DOMDocument();
             $config->loadXML($this->communication->getContents());
         }
@@ -44,12 +44,12 @@ class Queue
 
     public function getConsumer(): Consumer
     {
-        if ($this->consumerConfig) {
+        if ($this->consumerConfig instanceof Consumer) {
             return $this->consumerConfig;
         }
 
         $config = null;
-        if ($this->consumer) {
+        if ($this->consumer instanceof FileInfo) {
             $config = new \DOMDocument();
             $config->loadXML($this->consumer->getContents());
         }
@@ -60,12 +60,12 @@ class Queue
 
     public function getPublisher(): Publisher
     {
-        if ($this->publisherConfig) {
+        if ($this->publisherConfig instanceof Publisher) {
             return $this->publisherConfig;
         }
 
         $config = null;
-        if ($this->publisher) {
+        if ($this->publisher instanceof FileInfo) {
             $config = new \DomDocument();
             $config->loadXML($this->publisher->getContents());
         }
@@ -76,12 +76,12 @@ class Queue
 
     public function getTopology(): Topology
     {
-        if ($this->topologyConfig) {
+        if ($this->topologyConfig instanceof Topology) {
             return $this->topologyConfig;
         }
 
         $config = null;
-        if ($this->topology) {
+        if ($this->topology instanceof FileInfo) {
             $config = new \DomDocument();
             $config->loadXML($this->topology->getContents());
         }

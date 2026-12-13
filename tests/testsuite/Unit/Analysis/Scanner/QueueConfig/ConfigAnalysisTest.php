@@ -19,6 +19,8 @@ class ConfigAnalysisTest extends TestCase
     protected function setUp(): void
     {
         $this->registry = $this->createStub(PackagesRegistry::class);
+        // Magento Open Source install: queue extensions are installed under their own names.
+        $this->registry->method('resolvePackageName')->willReturnArgument(0);
         $this->analyzer = new ConfigAnalysis($this->registry);
     }
 
@@ -97,6 +99,32 @@ XML);
         $this->assertContains('magento/module-amqp', $deps);
         // db connection is disabled, so should not appear
         $this->assertNotContains('magento/module-mysql-mq', $deps);
+    }
+
+    public function testResolvesQueueExtensionsToReplacingPackages(): void
+    {
+        $registry = $this->createStub(PackagesRegistry::class);
+        $registry->method('resolvePackageName')->willReturnMap([
+            ['magento/module-mysql-mq', 'mage-os/module-mysql-mq'],
+            ['magento/module-amqp', 'mage-os/module-amqp'],
+        ]);
+        $analyzer = new ConfigAnalysis($registry);
+
+        $dom = new DOMDocument();
+        $dom->loadXML(<<<'XML'
+<config>
+    <consumer name="db.consumer" queue="q1" connection="db"/>
+    <consumer name="amqp.consumer" queue="q2" connection="amqp"/>
+</config>
+XML);
+        $queue = new Queue(null, $this->makeFileInfo($dom), null, null);
+
+        $deps = $analyzer->analyzeConfigFiles($queue, 'testvendor/own');
+
+        $this->assertContains('mage-os/module-mysql-mq', $deps);
+        $this->assertContains('mage-os/module-amqp', $deps);
+        $this->assertNotContains('magento/module-mysql-mq', $deps);
+        $this->assertNotContains('magento/module-amqp', $deps);
     }
 
     public function testExcludesSelfPackage(): void
