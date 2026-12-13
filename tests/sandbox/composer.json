@@ -17,17 +17,18 @@
     "sort-packages": true
   },
   "require": {
-    "mage-os/product-community-edition": "3.0.0",
-    "mage-os/composer-root-update-plugin": "3.0.0",
-    "mage-os/composer-dependency-version-audit-plugin": "3.0.0"
+    "mage-os/composer-dependency-version-audit-plugin": "4.1.0",
+    "mage-os/composer-root-update-plugin": "4.1.0",
+    "mage-os/product-community-edition": "4.1.0"
   },
   "require-dev": {
     "allure-framework/allure-phpunit": "^3.2",
     "dealerdirect/phpcodesniffer-composer-installer": "^0.7 || ^1.0",
     "dg/bypass-finals": "^1.4",
     "friendsofphp/php-cs-fixer": "^3.22",
-    "mage-os/magento-coding-standard": "3.0.0",
-    "mage-os/magento2-functional-testing-framework": "3.0.0",
+    "inchoo/magento-bricklayer": "^1.18",
+    "mage-os/magento-coding-standard": "4.1.0",
+    "mage-os/magento2-functional-testing-framework": "4.1.0",
     "pdepend/pdepend": "^3@dev",
     "phpmd/phpmd": "^3@dev",
     "phpstan/phpstan": "^1.9",
@@ -72,7 +73,7 @@
   },
   "prefer-stable": true,
   "minimum-stability": "stable",
-  "version": "3.0.0",
+  "version": "4.1.0",
   "extra": {
     "magento-force": "override"
   },

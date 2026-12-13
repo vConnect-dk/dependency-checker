@@ -9,5 +9,8 @@
   },
   "exclude": [
     "tests/sandbox"
+  ],
+  "notPath": [
+    ".phpstorm.meta.php"
   ]
 }

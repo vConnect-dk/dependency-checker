@@ -11,17 +11,18 @@ grumphp:
       autoload_file: vendor/autoload.php
       configuration: phpstan.neon
       force_patterns: [ ]
-      ignore_patterns: [ ]
+      ignore_patterns: [ "#^tests/#", '#^\.phpstorm\.meta\.php$#' ]
       triggered_by: [ 'php' ]
       memory_limit: "-1"
       use_grumphp_paths: true
     rector:
       config: rector.php
       triggered_by: [ 'php' ]
-      ignore_patterns: [ ]
+      ignore_patterns: [ '#^\.phpstorm\.meta\.php$#' ]
       clear_cache: false
       no_diffs: false
     laravel_pint:
+      ignore_patterns: [ '#^\.phpstorm\.meta\.php$#' ]
       # These are all optional and have been set to sensible defaults.
       config: pint.json
       # Auto fix Laravel Pint issues
