@@ -249,9 +249,7 @@ class RouteMapper
             $routerId = self::ROUTER_AREA_TYPES[(string)$router['id']];
             foreach ($router->xpath('route') as $route) {
                 $routeId = (string)$route['id'];
-                if (!isset($this->routers[$routerId][$routeId])) {
-                    $this->routers[$routerId][$routeId] = [];
-                }
+                $this->routers[$routerId][$routeId] ??= [];
 
                 if (!in_array($module, $this->routers[$routerId][$routeId])) {
                     $this->routers[$routerId][$routeId][] = $module;

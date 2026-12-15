@@ -40,9 +40,7 @@ class SchemaDefinitionOwnerMapper
 
     private function getOwner(string $definitionType): ?string
     {
-        if ($this->ownersMap === null) {
-            $this->ownersMap = $this->collectOwners();
-        }
+        $this->ownersMap ??= $this->collectOwners();
 
         return $this->ownersMap[$definitionType] ?? null;
     }

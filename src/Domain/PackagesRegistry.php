@@ -70,9 +70,7 @@ class PackagesRegistry
 
     public function getTopologicallySortedCorePackages(): array
     {
-        if ($this->topologicalSort === null) {
-            $this->topologicalSort = $this->topologicalSorter->getTopologicallyOrderedMagentoPackages();
-        }
+        $this->topologicalSort ??= $this->topologicalSorter->getTopologicallyOrderedMagentoPackages();
 
         return $this->topologicalSort;
     }

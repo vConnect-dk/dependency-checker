@@ -298,9 +298,7 @@ class Package
     public function getClassReferenceByPath(FileInfo $file): string
     {
         $cacheKey = $file->getPathname();
-        if (!isset($this->loadedFileClasses[$cacheKey])) {
-            $this->loadedFileClasses[$cacheKey] = $this->fileClassScanner->getClassName($file);
-        }
+        $this->loadedFileClasses[$cacheKey] ??= $this->fileClassScanner->getClassName($file);
 
         return $this->loadedFileClasses[$cacheKey];
     }

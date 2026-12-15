@@ -68,14 +68,12 @@ class Config
 
     public function getQueueConfig(): Queue
     {
-        if ($this->queue === null) {
-            $this->queue = new Queue(
-                $this->package->getFile(self::QUEUE_COMMUNICATION),
-                $this->package->getFile(self::QUEUE_CONSUMER),
-                $this->package->getFile(self::QUEUE_PUBLISHER),
-                $this->package->getFile(self::QUEUE_TOPOLOGY)
-            );
-        }
+        $this->queue ??= new Queue(
+            $this->package->getFile(self::QUEUE_COMMUNICATION),
+            $this->package->getFile(self::QUEUE_CONSUMER),
+            $this->package->getFile(self::QUEUE_PUBLISHER),
+            $this->package->getFile(self::QUEUE_TOPOLOGY)
+        );
 
         return $this->queue;
     }

@@ -34,9 +34,7 @@ class Topological
         $counters = [];
 
         foreach ($graph as $node => $dependencies) {
-            if (!isset($counters[$node])) {
-                $counters[$node] = 0;
-            }
+            $counters[$node] ??= 0;
 
             foreach ($dependencies as $dependency) {
                 $counters[$dependency] = ($counters[$dependency] ?? 0) + 1;
@@ -90,9 +88,7 @@ class Topological
         $graph = [];
         foreach ($packages as $package) {
             $packageName = $package->getConfig()->getModuleXml()->getModuleName();
-            if (!isset($graph[$packageName])) {
-                $graph[$packageName] = [];
-            }
+            $graph[$packageName] ??= [];
 
             $dependencies = $package->getModuleXmlDependencies();
             foreach ($dependencies as $dependency) {

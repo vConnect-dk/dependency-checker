@@ -32,9 +32,7 @@ class ModulesSchemaCollector
      */
     private function getMap(): array
     {
-        if ($this->schemaModuleRelationsMap === null) {
-            $this->schemaModuleRelationsMap = $this->collectRelations();
-        }
+        $this->schemaModuleRelationsMap ??= $this->collectRelations();
 
         return $this->schemaModuleRelationsMap;
     }
