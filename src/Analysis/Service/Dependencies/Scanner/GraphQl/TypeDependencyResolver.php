@@ -182,6 +182,7 @@ class TypeDependencyResolver
         } catch (Exception) {
             $parsedAST = [];
         }
+
         return $parsedAST;
     }
 }

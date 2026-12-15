@@ -202,16 +202,16 @@
         },
         {
             "name": "aws/aws-sdk-php",
-            "version": "3.413.2",
+            "version": "3.414.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/aws/aws-sdk-php.git",
-                "reference": "3591cb25c39d7092278e232a7c16fd195efdee5a"
+                "reference": "8225741c4173809a89144578e20d1cf9953830fa"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/aws/aws-sdk-php/zipball/3591cb25c39d7092278e232a7c16fd195efdee5a",
-                "reference": "3591cb25c39d7092278e232a7c16fd195efdee5a",
+                "url": "https://api.github.com/repos/aws/aws-sdk-php/zipball/8225741c4173809a89144578e20d1cf9953830fa",
+                "reference": "8225741c4173809a89144578e20d1cf9953830fa",
                 "shasum": ""
             },
             "require": {
@@ -293,10 +293,10 @@
             "support": {
                 "forum": "https://github.com/aws/aws-sdk-php/discussions",
                 "issues": "https://github.com/aws/aws-sdk-php/issues",
-                "source": "https://github.com/aws/aws-sdk-php/tree/3.413.2"
+                "source": "https://github.com/aws/aws-sdk-php/tree/3.414.0"
             },
-            "time": "2026-12-10T19:04:36+00:00",
-            "published-time": "2026-12-10T19:12:10+00:00"
+            "time": "2026-12-14T19:11:10+00:00",
+            "published-time": "2026-12-14T19:18:40+00:00"
         },
         {
             "name": "bacon/bacon-qr-code",
@@ -857,16 +857,16 @@
         },
         {
             "name": "composer/class-map-generator",
-            "version": "1.9.0",
+            "version": "1.9.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/composer/class-map-generator.git",
-                "reference": "5fa48e0e1992ea8a786df3ceca80625c9a643b75"
+                "reference": "9369ec81fa9c31e5e971966898dda6007bb58a0a"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/composer/class-map-generator/zipball/5fa48e0e1992ea8a786df3ceca80625c9a643b75",
-                "reference": "5fa48e0e1992ea8a786df3ceca80625c9a643b75",
+                "url": "https://api.github.com/repos/composer/class-map-generator/zipball/9369ec81fa9c31e5e971966898dda6007bb58a0a",
+                "reference": "9369ec81fa9c31e5e971966898dda6007bb58a0a",
                 "shasum": ""
             },
             "require": {
@@ -910,7 +910,7 @@
             ],
             "support": {
                 "issues": "https://github.com/composer/class-map-generator/issues",
-                "source": "https://github.com/composer/class-map-generator/tree/1.9.0"
+                "source": "https://github.com/composer/class-map-generator/tree/1.9.1"
             },
             "funding": [
                 {
@@ -922,8 +922,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-11-03T10:10:19+00:00",
-            "published-time": "2026-11-03T10:12:49+00:00"
+            "time": "2026-12-14T10:38:23+00:00",
+            "published-time": "2026-12-14T10:50:02+00:00"
         },
         {
             "name": "composer/composer",
@@ -1189,16 +1189,16 @@
         },
         {
             "name": "composer/semver",
-            "version": "3.6.0",
+            "version": "3.6.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/composer/semver.git",
-                "reference": "d92543b7ede9c4ec6b59853cefb061e39866d2cf"
+                "reference": "043e838aba4411bd027634927a363aede5cf6c0e"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/composer/semver/zipball/d92543b7ede9c4ec6b59853cefb061e39866d2cf",
-                "reference": "d92543b7ede9c4ec6b59853cefb061e39866d2cf",
+                "url": "https://api.github.com/repos/composer/semver/zipball/043e838aba4411bd027634927a363aede5cf6c0e",
+                "reference": "043e838aba4411bd027634927a363aede5cf6c0e",
                 "shasum": ""
             },
             "require": {
@@ -1250,7 +1250,7 @@
             "support": {
                 "irc": "ircs://irc.libera.chat:6697/composer",
                 "issues": "https://github.com/composer/semver/issues",
-                "source": "https://github.com/composer/semver/tree/3.6.0"
+                "source": "https://github.com/composer/semver/tree/3.6.1"
             },
             "funding": [
                 {
@@ -1262,8 +1262,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-10-29T09:13:34+00:00",
-            "published-time": "2026-10-29T09:14:11+00:00"
+            "time": "2026-12-14T15:35:00+00:00",
+            "published-time": "2026-12-14T15:37:02+00:00"
         },
         {
             "name": "composer/spdx-licenses",
@@ -1344,16 +1344,16 @@
         },
         {
             "name": "composer/xdebug-handler",
-            "version": "3.1.0",
+            "version": "3.1.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/composer/xdebug-handler.git",
-                "reference": "9ade436e94b5a869a88b8306d993c25538d3b478"
+                "reference": "8a9661d2e7868e86a1f1233bbfee5808ca69505a"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/composer/xdebug-handler/zipball/9ade436e94b5a869a88b8306d993c25538d3b478",
-                "reference": "9ade436e94b5a869a88b8306d993c25538d3b478",
+                "url": "https://api.github.com/repos/composer/xdebug-handler/zipball/8a9661d2e7868e86a1f1233bbfee5808ca69505a",
+                "reference": "8a9661d2e7868e86a1f1233bbfee5808ca69505a",
                 "shasum": ""
             },
             "require": {
@@ -1390,7 +1390,7 @@
             "support": {
                 "irc": "ircs://irc.libera.chat:6697/composer",
                 "issues": "https://github.com/composer/xdebug-handler/issues",
-                "source": "https://github.com/composer/xdebug-handler/tree/3.1.0"
+                "source": "https://github.com/composer/xdebug-handler/tree/3.1.1"
             },
             "funding": [
                 {
@@ -1402,8 +1402,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-11-25T19:20:28+00:00",
-            "published-time": "2026-11-25T19:31:20+00:00"
+            "time": "2026-12-15T11:02:00+00:00",
+            "published-time": "2026-12-15T11:27:50+00:00"
         },
         {
             "name": "creatuity/magento2-interceptors",
@@ -2140,16 +2140,16 @@
         },
         {
             "name": "endroid/qr-code",
-            "version": "6.3.1",
+            "version": "6.4.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/endroid/qr-code.git",
-                "reference": "fb412a3fcb691d794858ba382110bf515487fab9"
+                "reference": "a719d7069cdb5f11b2b3418ceaf9a8f8ac48d30a"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/endroid/qr-code/zipball/fb412a3fcb691d794858ba382110bf515487fab9",
-                "reference": "fb412a3fcb691d794858ba382110bf515487fab9",
+                "url": "https://api.github.com/repos/endroid/qr-code/zipball/a719d7069cdb5f11b2b3418ceaf9a8f8ac48d30a",
+                "reference": "a719d7069cdb5f11b2b3418ceaf9a8f8ac48d30a",
                 "shasum": ""
             },
             "require": {
@@ -2200,7 +2200,7 @@
             ],
             "support": {
                 "issues": "https://github.com/endroid/qr-code/issues",
-                "source": "https://github.com/endroid/qr-code/tree/6.3.1"
+                "source": "https://github.com/endroid/qr-code/tree/6.4.0"
             },
             "funding": [
                 {
@@ -2208,8 +2208,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-12T12:25:20+00:00",
-            "published-time": "2026-12-12T12:26:50+00:00"
+            "time": "2026-12-15T08:03:40+00:00",
+            "published-time": "2026-12-15T08:04:33+00:00"
         },
         {
             "name": "ezimuel/guzzlestreams",
@@ -2927,16 +2927,16 @@
         },
         {
             "name": "illuminate/collections",
-            "version": "v13.46.0",
+            "version": "v13.47.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/illuminate/collections.git",
-                "reference": "b40d374413ba57a758eca63235f46b97d50f994f"
+                "reference": "9b4e8bfafbaca7a9628d176c3867e3a7fe893122"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/illuminate/collections/zipball/b40d374413ba57a758eca63235f46b97d50f994f",
-                "reference": "b40d374413ba57a758eca63235f46b97d50f994f",
+                "url": "https://api.github.com/repos/illuminate/collections/zipball/9b4e8bfafbaca7a9628d176c3867e3a7fe893122",
+                "reference": "9b4e8bfafbaca7a9628d176c3867e3a7fe893122",
                 "shasum": ""
             },
             "require": {
@@ -2983,21 +2983,21 @@
                 "issues": "https://github.com/laravel/framework/issues",
                 "source": "https://github.com/laravel/framework"
             },
-            "time": "2026-12-08T15:20:12+00:00",
-            "published-time": "2026-12-08T15:33:28+00:00"
+            "time": "2026-12-15T09:28:26+00:00",
+            "published-time": "2026-12-15T13:59:02+00:00"
         },
         {
             "name": "illuminate/conditionable",
-            "version": "v13.46.0",
+            "version": "v13.47.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/illuminate/conditionable.git",
-                "reference": "efa1f96839211201d1bbfa3a5c88ccc832e18966"
+                "reference": "19dceb3868ceae88b68835b30d26af9c24c78882"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/illuminate/conditionable/zipball/efa1f96839211201d1bbfa3a5c88ccc832e18966",
-                "reference": "efa1f96839211201d1bbfa3a5c88ccc832e18966",
+                "url": "https://api.github.com/repos/illuminate/conditionable/zipball/19dceb3868ceae88b68835b30d26af9c24c78882",
+                "reference": "19dceb3868ceae88b68835b30d26af9c24c78882",
                 "shasum": ""
             },
             "require": {
@@ -3030,21 +3030,21 @@
                 "issues": "https://github.com/laravel/framework/issues",
                 "source": "https://github.com/laravel/framework"
             },
-            "time": "2026-12-08T15:22:30+00:00",
-            "published-time": "2026-12-08T15:33:32+00:00"
+            "time": "2026-12-14T15:38:21+00:00",
+            "published-time": "2026-12-15T13:59:06+00:00"
         },
         {
             "name": "illuminate/contracts",
-            "version": "v13.46.0",
+            "version": "v13.47.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/illuminate/contracts.git",
-                "reference": "436b94a25e7aa34982f5656ef185e4a8d0a6ac10"
+                "reference": "6859c4b96f26a2561f94b4b5e034cd827848e3b2"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/illuminate/contracts/zipball/436b94a25e7aa34982f5656ef185e4a8d0a6ac10",
-                "reference": "436b94a25e7aa34982f5656ef185e4a8d0a6ac10",
+                "url": "https://api.github.com/repos/illuminate/contracts/zipball/6859c4b96f26a2561f94b4b5e034cd827848e3b2",
+                "reference": "6859c4b96f26a2561f94b4b5e034cd827848e3b2",
                 "shasum": ""
             },
             "require": {
@@ -3079,21 +3079,21 @@
                 "issues": "https://github.com/laravel/framework/issues",
                 "source": "https://github.com/laravel/framework"
             },
-            "time": "2026-12-08T15:05:54+00:00",
-            "published-time": "2026-12-08T15:33:45+00:00"
+            "time": "2026-12-14T15:36:58+00:00",
+            "published-time": "2026-12-15T13:59:18+00:00"
         },
         {
             "name": "illuminate/macroable",
-            "version": "v13.46.0",
+            "version": "v13.47.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/illuminate/macroable.git",
-                "reference": "819da7c238593c2a6f64f8cc09fb9526928736d2"
+                "reference": "8565f7a15a46d8a810e2c9d8988c5d47bbe8e52a"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/illuminate/macroable/zipball/819da7c238593c2a6f64f8cc09fb9526928736d2",
-                "reference": "819da7c238593c2a6f64f8cc09fb9526928736d2",
+                "url": "https://api.github.com/repos/illuminate/macroable/zipball/8565f7a15a46d8a810e2c9d8988c5d47bbe8e52a",
+                "reference": "8565f7a15a46d8a810e2c9d8988c5d47bbe8e52a",
                 "shasum": ""
             },
             "require": {
@@ -3126,21 +3126,21 @@
                 "issues": "https://github.com/laravel/framework/issues",
                 "source": "https://github.com/laravel/framework"
             },
-            "time": "2026-10-06T02:42:44+00:00",
-            "published-time": "2026-12-08T15:34:15+00:00"
+            "time": "2026-12-14T15:38:21+00:00",
+            "published-time": "2026-12-15T13:59:43+00:00"
         },
         {
             "name": "illuminate/pipeline",
-            "version": "v13.46.0",
+            "version": "v13.47.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/illuminate/pipeline.git",
-                "reference": "d48ef9aa16d5272fb8f9f57298ce889d59add987"
+                "reference": "e62e546b0676c00c67cd2d285200ce847402e780"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/illuminate/pipeline/zipball/d48ef9aa16d5272fb8f9f57298ce889d59add987",
-                "reference": "d48ef9aa16d5272fb8f9f57298ce889d59add987",
+                "url": "https://api.github.com/repos/illuminate/pipeline/zipball/e62e546b0676c00c67cd2d285200ce847402e780",
+                "reference": "e62e546b0676c00c67cd2d285200ce847402e780",
                 "shasum": ""
             },
             "require": {
@@ -3180,21 +3180,21 @@
                 "issues": "https://github.com/laravel/framework/issues",
                 "source": "https://github.com/laravel/framework"
             },
-            "time": "2026-12-07T15:52:55+00:00",
-            "published-time": "2026-12-08T15:34:28+00:00"
+            "time": "2026-12-14T15:38:21+00:00",
+            "published-time": "2026-12-15T13:59:54+00:00"
         },
         {
             "name": "illuminate/reflection",
-            "version": "v13.46.0",
+            "version": "v13.47.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/illuminate/reflection.git",
-                "reference": "6f8073c611e5dcaf5496e5b2b384ff3ad7430814"
+                "reference": "06f53a2c72397c6421169401ebdfa883e6f6613e"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/illuminate/reflection/zipball/6f8073c611e5dcaf5496e5b2b384ff3ad7430814",
-                "reference": "6f8073c611e5dcaf5496e5b2b384ff3ad7430814",
+                "url": "https://api.github.com/repos/illuminate/reflection/zipball/06f53a2c72397c6421169401ebdfa883e6f6613e",
+                "reference": "06f53a2c72397c6421169401ebdfa883e6f6613e",
                 "shasum": ""
             },
             "require": {
@@ -3232,21 +3232,21 @@
                 "issues": "https://github.com/laravel/framework/issues",
                 "source": "https://github.com/laravel/framework"
             },
-            "time": "2026-12-08T14:55:02+00:00",
-            "published-time": "2026-12-08T15:34:33+00:00"
+            "time": "2026-12-14T15:38:21+00:00",
+            "published-time": "2026-12-15T13:59:58+00:00"
         },
         {
             "name": "illuminate/support",
-            "version": "v13.46.0",
+            "version": "v13.47.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/illuminate/support.git",
-                "reference": "ac0a76bdaced5a40fec1a4e63bcbf0d59171254a"
+                "reference": "4aa03f90381e7f1bb8d86a4237a8f41729857858"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/illuminate/support/zipball/ac0a76bdaced5a40fec1a4e63bcbf0d59171254a",
-                "reference": "ac0a76bdaced5a40fec1a4e63bcbf0d59171254a",
+                "url": "https://api.github.com/repos/illuminate/support/zipball/4aa03f90381e7f1bb8d86a4237a8f41729857858",
+                "reference": "4aa03f90381e7f1bb8d86a4237a8f41729857858",
                 "shasum": ""
             },
             "require": {
@@ -3312,8 +3312,8 @@
                 "issues": "https://github.com/laravel/framework/issues",
                 "source": "https://github.com/laravel/framework"
             },
-            "time": "2026-12-08T15:22:30+00:00",
-            "published-time": "2026-12-08T15:34:48+00:00"
+            "time": "2026-12-14T15:51:44+00:00",
+            "published-time": "2026-12-15T14:00:11+00:00"
         },
         {
             "name": "justinrainbow/json-schema",
@@ -4461,16 +4461,16 @@
         },
         {
             "name": "laminas/laminas-server",
-            "version": "2.20.0",
+            "version": "2.20.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/laminas/laminas-server.git",
-                "reference": "6fa7bbaf1a3629e38ffdaf1840aef99544c90313"
+                "reference": "222d33d9536edc65e7c0144c0ba50796fc217678"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/laminas/laminas-server/zipball/6fa7bbaf1a3629e38ffdaf1840aef99544c90313",
-                "reference": "6fa7bbaf1a3629e38ffdaf1840aef99544c90313",
+                "url": "https://api.github.com/repos/laminas/laminas-server/zipball/222d33d9536edc65e7c0144c0ba50796fc217678",
+                "reference": "222d33d9536edc65e7c0144c0ba50796fc217678",
                 "shasum": ""
             },
             "require": {
@@ -4519,8 +4519,8 @@
                     "type": "custom"
                 }
             ],
-            "time": "2026-11-16T22:21:05+00:00",
-            "published-time": "2026-11-16T22:22:02+00:00"
+            "time": "2026-12-15T00:22:42+00:00",
+            "published-time": "2026-12-15T00:23:41+00:00"
         },
         {
             "name": "laminas/laminas-servicemanager",
@@ -4615,16 +4615,16 @@
         },
         {
             "name": "laminas/laminas-session",
-            "version": "2.28.0",
+            "version": "2.28.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/laminas/laminas-session.git",
-                "reference": "f9984a1eac0f83970762eee2d733fbb792fc2f72"
+                "reference": "6d8db9fe69d8ee2a45ceedab5d26ebd670e783ab"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/laminas/laminas-session/zipball/f9984a1eac0f83970762eee2d733fbb792fc2f72",
-                "reference": "f9984a1eac0f83970762eee2d733fbb792fc2f72",
+                "url": "https://api.github.com/repos/laminas/laminas-session/zipball/6d8db9fe69d8ee2a45ceedab5d26ebd670e783ab",
+                "reference": "6d8db9fe69d8ee2a45ceedab5d26ebd670e783ab",
                 "shasum": ""
             },
             "require": {
@@ -4695,8 +4695,8 @@
                     "type": "custom"
                 }
             ],
-            "time": "2026-12-07T12:06:28+00:00",
-            "published-time": "2026-12-07T12:07:20+00:00"
+            "time": "2026-12-15T14:32:36+00:00",
+            "published-time": "2026-12-15T14:43:06+00:00"
         },
         {
             "name": "laminas/laminas-soap",
@@ -30374,16 +30374,16 @@
         },
         {
             "name": "dg/bypass-finals",
-            "version": "v1.11.1",
+            "version": "v1.11.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/dg/bypass-finals.git",
-                "reference": "295d8549a99848afc7fe39099d9bfac6fceb0e75"
+                "reference": "a40f7f52eb2439a12ea55052698709c526a63736"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/dg/bypass-finals/zipball/295d8549a99848afc7fe39099d9bfac6fceb0e75",
-                "reference": "295d8549a99848afc7fe39099d9bfac6fceb0e75",
+                "url": "https://api.github.com/repos/dg/bypass-finals/zipball/a40f7f52eb2439a12ea55052698709c526a63736",
+                "reference": "a40f7f52eb2439a12ea55052698709c526a63736",
                 "shasum": ""
             },
             "require": {
@@ -30425,10 +30425,10 @@
             ],
             "support": {
                 "issues": "https://github.com/dg/bypass-finals/issues",
-                "source": "https://github.com/dg/bypass-finals/tree/v1.11.1"
+                "source": "https://github.com/dg/bypass-finals/tree/v1.11.2"
             },
-            "time": "2026-10-23T13:27:43+00:00",
-            "published-time": "2026-10-25T15:55:59+00:00"
+            "time": "2026-12-15T13:59:36+00:00",
+            "published-time": "2026-12-15T14:06:58+00:00"
         },
         {
             "name": "doctrine/annotations",
@@ -33207,27 +33207,27 @@
         },
         {
             "name": "sebastian/comparator",
-            "version": "7.1.8",
+            "version": "7.1.9",
             "source": {
                 "type": "git",
                 "url": "https://github.com/sebastianbergmann/comparator.git",
-                "reference": "7c65c1e79836812819705b473a90c12399542485"
+                "reference": "a5d42267255c15dd3a5367f4340d7fc6b240bdec"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/sebastianbergmann/comparator/zipball/7c65c1e79836812819705b473a90c12399542485",
-                "reference": "7c65c1e79836812819705b473a90c12399542485",
+                "url": "https://api.github.com/repos/sebastianbergmann/comparator/zipball/a5d42267255c15dd3a5367f4340d7fc6b240bdec",
+                "reference": "a5d42267255c15dd3a5367f4340d7fc6b240bdec",
                 "shasum": ""
             },
             "require": {
                 "ext-dom": "*",
                 "ext-mbstring": "*",
                 "php": ">=8.3",
-                "sebastian/diff": "^7.0",
+                "sebastian/diff": "^7.0.1",
                 "sebastian/exporter": "^7.0.3"
             },
             "require-dev": {
-                "phpunit/phpunit": "^12.5.25"
+                "phpunit/phpunit": "^12.5.48"
             },
             "suggest": {
                 "ext-bcmath": "For comparing BcMath\\Number objects"
@@ -33275,7 +33275,7 @@
             "support": {
                 "issues": "https://github.com/sebastianbergmann/comparator/issues",
                 "security": "https://github.com/sebastianbergmann/comparator/security/policy",
-                "source": "https://github.com/sebastianbergmann/comparator/tree/7.1.8"
+                "source": "https://github.com/sebastianbergmann/comparator/tree/7.1.9"
             },
             "funding": [
                 {
@@ -33289,35 +33289,31 @@
                 {
                     "url": "https://thanks.dev/u/gh/sebastianbergmann",
                     "type": "thanks_dev"
-                },
-                {
-                    "url": "https://tidelift.com/funding/github/packagist/sebastian/comparator",
-                    "type": "tidelift"
                 }
             ],
-            "time": "2026-05-21T04:45:25+00:00",
-            "published-time": "2026-05-21T04:45:36+00:00"
+            "time": "2026-12-14T09:35:54+00:00",
+            "published-time": "2026-12-14T09:40:00+00:00"
         },
         {
             "name": "sebastian/complexity",
-            "version": "5.0.0",
+            "version": "5.0.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/sebastianbergmann/complexity.git",
-                "reference": "bad4316aba5303d0221f43f8cee37eb58d384bbb"
+                "reference": "f742e9514621f7a2b89cb8e2b9881a498c6d391e"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/sebastianbergmann/complexity/zipball/bad4316aba5303d0221f43f8cee37eb58d384bbb",
-                "reference": "bad4316aba5303d0221f43f8cee37eb58d384bbb",
+                "url": "https://api.github.com/repos/sebastianbergmann/complexity/zipball/f742e9514621f7a2b89cb8e2b9881a498c6d391e",
+                "reference": "f742e9514621f7a2b89cb8e2b9881a498c6d391e",
                 "shasum": ""
             },
             "require": {
-                "nikic/php-parser": "^5.0",
+                "nikic/php-parser": "^5.10.0",
                 "php": ">=8.3"
             },
             "require-dev": {
-                "phpunit/phpunit": "^12.0"
+                "phpunit/phpunit": "^12.5.48"
             },
             "type": "library",
             "extra": {
@@ -33346,16 +33342,24 @@
             "support": {
                 "issues": "https://github.com/sebastianbergmann/complexity/issues",
                 "security": "https://github.com/sebastianbergmann/complexity/security/policy",
-                "source": "https://github.com/sebastianbergmann/complexity/tree/5.0.0"
+                "source": "https://github.com/sebastianbergmann/complexity/tree/5.0.1"
             },
             "funding": [
                 {
                     "url": "https://github.com/sebastianbergmann",
                     "type": "github"
+                },
+                {
+                    "url": "https://liberapay.com/sebastianbergmann",
+                    "type": "liberapay"
+                },
+                {
+                    "url": "https://thanks.dev/u/gh/sebastianbergmann",
+                    "type": "thanks_dev"
                 }
             ],
-            "time": "2025-02-07T04:55:25+00:00",
-            "published-time": "2025-02-07T04:55:36+00:00"
+            "time": "2026-12-15T13:29:35+00:00",
+            "published-time": "2026-12-15T13:30:36+00:00"
         },
         {
             "name": "sebastian/diff",

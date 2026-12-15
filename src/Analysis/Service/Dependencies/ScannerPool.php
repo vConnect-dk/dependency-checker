@@ -25,8 +25,10 @@ class ScannerPool implements \IteratorAggregate
     /**
      * @param array<mixed> $scanners scanners from the DI configuration, validated here
      */
-    public function __construct(array $scanners = [], private readonly ?Manager $eventsManager = null)
-    {
+    public function __construct(
+        array $scanners = [],
+        private readonly ?Manager $eventsManager = null
+    ) {
         foreach ($scanners as $scanner) {
             if (!$scanner instanceof DependenciesScannerInterface) {
                 throw new \InvalidArgumentException('All scanners must implement DependenciesScannerInterface');

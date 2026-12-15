@@ -16,8 +16,9 @@ class ManagerTest extends TestCase
         $received = null;
 
         $observer = new class ($received) implements ObserverInterface {
-            public function __construct(private &$received)
-            {
+            public function __construct(
+                private &$received
+            ) {
             }
             public function execute(array $eventData): void
             {
@@ -54,8 +55,9 @@ class ManagerTest extends TestCase
         $calls = [];
 
         $observer1 = new class ($calls) implements ObserverInterface {
-            public function __construct(private array &$calls)
-            {
+            public function __construct(
+                private array &$calls
+            ) {
             }
             public function execute(array $eventData): void
             {
@@ -63,8 +65,9 @@ class ManagerTest extends TestCase
             }
         };
         $observer2 = new class ($calls) implements ObserverInterface {
-            public function __construct(private array &$calls)
-            {
+            public function __construct(
+                private array &$calls
+            ) {
             }
             public function execute(array $eventData): void
             {

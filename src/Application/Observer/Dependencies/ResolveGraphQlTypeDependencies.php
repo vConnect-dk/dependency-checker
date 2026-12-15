@@ -15,8 +15,9 @@ use Vconnect\IntegrityChecker\Domain\Package;
  */
 class ResolveGraphQlTypeDependencies implements ObserverInterface
 {
-    public function __construct(private readonly GraphQlSchemaDependencyProvider $dependencyProvider)
-    {
+    public function __construct(
+        private readonly GraphQlSchemaDependencyProvider $dependencyProvider
+    ) {
     }
 
     public function execute(array $eventData): void

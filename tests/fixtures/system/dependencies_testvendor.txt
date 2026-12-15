@@ -1,16 +1,4 @@
 ------------------------------------------------------------
-Package testvendor/dependent has defect(s).
-Missed dependencies in composer.json
-Require:
-	"magento/framework": "*",
-	"testvendor/base": "*",
-	"magento/module-mysql-mq": "*",
-
-Missed dependencies in etc/module.xml
-	<module name="TestVendor_Base"/>
-	<module name="Magento_MysqlMq"/>
-
-------------------------------------------------------------
 Package testvendor/base has defect(s).
 Missed dependencies in composer.json
 Suggest:
@@ -21,4 +9,16 @@ Require:
 
 Missed dependencies in etc/module.xml
 	<module name="Magento_MysqlMq"/>
+
+------------------------------------------------------------
+Package testvendor/dependent has defect(s).
+Missed dependencies in composer.json
+Require:
+	"magento/framework": "*",
+	"magento/module-mysql-mq": "*",
+	"testvendor/base": "*",
+
+Missed dependencies in etc/module.xml
+	<module name="Magento_MysqlMq"/>
+	<module name="TestVendor_Base"/>
 

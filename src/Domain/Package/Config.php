@@ -36,8 +36,10 @@ class Config
     private ?\DOMDocument $extensionAttributes = null;
     private ?Queue $queue = null;
 
-    public function __construct(private readonly Package $package, private readonly Root $rootConfig)
-    {
+    public function __construct(
+        private readonly Package $package,
+        private readonly Root $rootConfig
+    ) {
     }
 
     public function __sleep(): array
@@ -48,14 +50,14 @@ class Config
 
     public function getDbSchema(): DbSchema
     {
-        if ($this->dbSchema instanceof DbSchema) {
+        if ($this->dbSchema !== null) {
             return $this->dbSchema;
         }
 
         $content = null;
         $file = $this->package->getFile(self::DB_SCHEMA);
 
-        if ($file instanceof FileInfo) {
+        if ($file !== null) {
             $content = new \DOMDocument();
             $content->loadXML($file->getContents());
         }
@@ -67,14 +69,12 @@ class Config
 
     public function getQueueConfig(): Queue
     {
-        if (!$this->queue instanceof Queue) {
-            $this->queue = new Queue(
-                $this->package->getFile(self::QUEUE_COMMUNICATION),
-                $this->package->getFile(self::QUEUE_CONSUMER),
-                $this->package->getFile(self::QUEUE_PUBLISHER),
-                $this->package->getFile(self::QUEUE_TOPOLOGY)
-            );
-        }
+        $this->queue ??= new Queue(
+            $this->package->getFile(self::QUEUE_COMMUNICATION),
+            $this->package->getFile(self::QUEUE_CONSUMER),
+            $this->package->getFile(self::QUEUE_PUBLISHER),
+            $this->package->getFile(self::QUEUE_TOPOLOGY)
+        );
 
         return $this->queue;
     }
@@ -84,13 +84,13 @@ class Config
      */
     public function getModuleXml(): ModuleXml
     {
-        if ($this->moduleXml instanceof ModuleXml) {
+        if ($this->moduleXml !== null) {
             return $this->moduleXml;
         }
 
         $file = $this->package->getFile(self::MODULE_XML);
 
-        if (!$file instanceof FileInfo) {
+        if ($file === null) {
             throw new FileNotFoundException(self::MODULE_XML, $this->package->getPath());
         }
 
@@ -133,14 +133,14 @@ class Config
 
     public function getSystemXmlConfig(): \DOMDocument
     {
-        if ($this->systemXml instanceof \DOMDocument) {
+        if ($this->systemXml !== null) {
             return $this->systemXml;
         }
 
         $file = $this->package->getFile(self::ADMIN_UI);
         $dom = new \DOMDocument();
 
-        if ($file instanceof FileInfo) {
+        if ($file !== null) {
             $dom->loadXML($file->getContents());
         }
 
@@ -151,16 +151,17 @@ class Config
 
     public function getExtensionAttributes(): \DOMDocument
     {
-        if ($this->extensionAttributes instanceof \DOMDocument) {
+        if ($this->extensionAttributes !== null) {
             return $this->extensionAttributes;
         }
 
         $file = $this->package->getFile(self::EXT_ATR);
         $dom = new \DOMDocument();
 
-        if ($file instanceof FileInfo) {
+        if ($file !== null) {
             $dom->loadXML($file->getContents());
         }
+
         $this->extensionAttributes = $dom;
 
         return $this->extensionAttributes;

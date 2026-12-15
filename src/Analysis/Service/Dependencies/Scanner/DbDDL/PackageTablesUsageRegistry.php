@@ -22,6 +22,7 @@ class PackageTablesUsageRegistry
         foreach ($tables as $table) {
             $usages[$table] ??= true;
         }
+
         $this->usagesPerPackage[$package] = $usages;
     }
 

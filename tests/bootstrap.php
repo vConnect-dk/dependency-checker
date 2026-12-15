@@ -20,7 +20,7 @@ $sandboxPath = __DIR__ . '/sandbox';
 if (file_exists($sandboxPath . '/composer.json') && !file_exists($sandboxPath . '/vendor/autoload.php')) {
     echo "Running composer install in sandbox..." . PHP_EOL;
     $command = sprintf(
-        'composer install --working-dir=%s --no-interaction --no-progress --ignore-platform-reqs 2>&1',
+        'composer install --working-dir=%s --no-interaction --no-progress --no-dev --ignore-platform-reqs 2>&1',
         escapeshellarg($sandboxPath)
     );
     exec($command, $output, $returnVar);
@@ -30,6 +30,7 @@ if (file_exists($sandboxPath . '/composer.json') && !file_exists($sandboxPath . 
         echo implode(PHP_EOL, $output) . PHP_EOL;
         exit(1);
     }
+
     echo "Composer install completed successfully in sandbox." . PHP_EOL;
 }
 

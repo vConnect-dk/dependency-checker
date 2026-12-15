@@ -17,8 +17,9 @@ class ChecksumCalculator
     /**
      * @param string|null $toolVersion integrity-checker version fingerprint; computed from the tool when null
      */
-    public function __construct(private ?string $toolVersion = null)
-    {
+    public function __construct(
+        private ?string $toolVersion = null
+    ) {
     }
 
     /**
