@@ -98,7 +98,7 @@ class ManagerTest extends TestCase
             ->method('call')
             ->with(
                 ['Some\\ObserverClass', 'execute'],
-                $this->callback(fn (array $p) => $p[0] === ['key' => 'value'])
+                $this->callback(fn (array $p): bool => $p[0] === ['key' => 'value'])
             );
 
         $manager = new Manager($invoker, [
@@ -123,10 +123,10 @@ class ManagerTest extends TestCase
                 [$observer, 'execute'],
                 [['data' => 123]]
             )
-            ->willReturnCallback(function ($callable, $params) {
+            ->willReturnCallback(
                 // Simulate what a real invoker would do
-                return call_user_func($callable, ...$params);
-            });
+                fn ($callable, $params): mixed => call_user_func($callable, ...$params)
+            );
 
         $manager = new Manager($invoker, [
             'my_event' => [$observer],

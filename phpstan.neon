@@ -4,3 +4,5 @@ parameters:
 	paths:
 		- src
 		- bin
+	excludePaths:
+	    - tests/*

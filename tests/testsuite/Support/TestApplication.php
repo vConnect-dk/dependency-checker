@@ -58,6 +58,7 @@ final class TestApplication
             if ($root === false || !is_dir($root)) {
                 throw new \RuntimeException('tests/sandbox is not available');
             }
+
             self::$sandboxRoot = $root;
         }
 
@@ -109,7 +110,6 @@ final class TestApplication
     private static function discardApplicationSingleton(): void
     {
         $property = new \ReflectionProperty(Application::class, 'instance');
-        $property->setAccessible(true);
         $property->setValue(null, null);
     }
 }
