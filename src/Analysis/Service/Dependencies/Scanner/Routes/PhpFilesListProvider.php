@@ -17,9 +17,7 @@ class PhpFilesListProvider
 
     public function getPhpFiles(): array
     {
-        if ($this->filesList === null) {
-            $this->filesList = $this->initFilesList();
-        }
+        $this->filesList ??= $this->initFilesList();
 
         return $this->filesList;
     }

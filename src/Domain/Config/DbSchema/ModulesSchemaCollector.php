@@ -32,9 +32,7 @@ class ModulesSchemaCollector
      */
     private function getMap(): array
     {
-        if ($this->schemaModuleRelationsMap === null) {
-            $this->schemaModuleRelationsMap = $this->collectRelations();
-        }
+        $this->schemaModuleRelationsMap ??= $this->collectRelations();
 
         return $this->schemaModuleRelationsMap;
     }
@@ -76,6 +74,7 @@ class ModulesSchemaCollector
         if (!$config->getContent()) {
             return $candidates;
         }
+
         foreach ($config->getContent()['table'] as $tableName => $tableDefinition) {
             $this->collectOwnerCandidates(
                 $candidates,
@@ -107,6 +106,7 @@ class ModulesSchemaCollector
                 break;
             }
         }
+
         $candidates[$tableName] = $tableCandidates;
     }
 

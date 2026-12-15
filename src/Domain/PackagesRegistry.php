@@ -70,9 +70,7 @@ class PackagesRegistry
 
     public function getTopologicallySortedCorePackages(): array
     {
-        if ($this->topologicalSort === null) {
-            $this->topologicalSort = $this->topologicalSorter->getTopologicallyOrderedMagentoPackages();
-        }
+        $this->topologicalSort ??= $this->topologicalSorter->getTopologicallyOrderedMagentoPackages();
 
         return $this->topologicalSort;
     }
@@ -87,7 +85,10 @@ class PackagesRegistry
         if ($this->allPackages !== []) {
             return $this->allPackages;
         }
+
         $packages = $this->loader->loadPackages();
+        ksort($packages);
+
         foreach ($packages as $package) {
             foreach ($package->getPackageNamespaces() as $namespace) {
                 $this->packagesNamespaceMap[$namespace] = $package->getName();

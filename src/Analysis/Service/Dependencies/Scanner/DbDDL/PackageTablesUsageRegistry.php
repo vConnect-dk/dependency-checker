@@ -20,10 +20,9 @@ class PackageTablesUsageRegistry
     {
         $usages = $this->usagesPerPackage[$package] ?? [];
         foreach ($tables as $table) {
-            if (!isset($usages[$table])) {
-                $usages[$table] = true;
-            }
+            $usages[$table] ??= true;
         }
+
         $this->usagesPerPackage[$package] = $usages;
     }
 

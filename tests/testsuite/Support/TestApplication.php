@@ -58,6 +58,7 @@ final class TestApplication
             if ($root === false || !is_dir($root)) {
                 throw new \RuntimeException('tests/sandbox is not available');
             }
+
             self::$sandboxRoot = $root;
         }
 

@@ -39,10 +39,9 @@ class UrlRoutesCollector implements ObserverInterface
     {
         $usages = $this->routesUsedPerPackage[$package] ?? [];
         foreach ($routes as $urlPath) {
-            if (!isset($usages[$urlPath])) {
-                $usages[$urlPath] = $phpFilePath;
-            }
+            $usages[$urlPath] ??= $phpFilePath;
         }
+
         $this->routesUsedPerPackage[$package] = $usages;
     }
 

@@ -2,8 +2,8 @@
 
 declare(strict_types=1);
 
+use Rector\CodeQuality\Rector\If_\ExplicitNullableObjectInstanceRector;
 use Rector\Config\RectorConfig;
-use Rector\TypeDeclaration\Rector\StmtsAwareInterface\SafeDeclareStrictTypesRector;
 
 return RectorConfig::configure()
     ->withPaths([
@@ -11,13 +11,13 @@ return RectorConfig::configure()
         __DIR__ . '/bin',
     ])
     ->withPhpSets(php85: true)
-    ->withRules([
-        SafeDeclareStrictTypesRector::class,
-    ])
     ->withPreparedSets(
         deadCode: true,
         codeQuality: true,
+        codingStyle: true,
         typeDeclarations: true,
         privatization: true,
-        earlyReturn: true,
-    );
+    )
+    ->withSkip([
+        ExplicitNullableObjectInstanceRector::class,
+    ]);

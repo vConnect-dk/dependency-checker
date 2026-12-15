@@ -1,16 +1,21 @@
 {
   "preset": "psr12",
+  "exclude": [
+    "tests/sandbox"
+  ],
+  "include": [
+    "src",
+    "tests/testsuite"
+  ],
+  "notPath": [
+    ".phpstorm.meta.php"
+  ],
   "rules": {
     "declare_strict_types": true,
     "no_unused_imports": true,
     "fully_qualified_strict_types": {
       "import_symbols": true
-    }
-  },
-  "exclude": [
-    "tests/sandbox"
-  ],
-  "notPath": [
-    ".phpstorm.meta.php"
-  ]
+    },
+    "multiline_promoted_properties": true
+  }
 }

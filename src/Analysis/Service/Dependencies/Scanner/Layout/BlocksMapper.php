@@ -41,9 +41,7 @@ class BlocksMapper
 
     private function getMap(): array
     {
-        if ($this->map === null) {
-            $this->map = $this->scanLayouts();
-        }
+        $this->map ??= $this->scanLayouts();
 
         return $this->map;
     }

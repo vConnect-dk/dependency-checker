@@ -10,8 +10,9 @@ use Vconnect\IntegrityChecker\Exception\FileNotFoundException;
 
 class Topological
 {
-    public function __construct(private readonly PackagesRegistry $packagesRegistry)
-    {
+    public function __construct(
+        private readonly PackagesRegistry $packagesRegistry
+    ) {
     }
 
     public function getTopologicallyOrderedMagentoPackages(): array
@@ -22,6 +23,7 @@ class Topological
                 $packages[] = $package;
             }
         }
+
         $graph = $this->buildGraph($packages);
 
         return $this->orderPackages($graph);
@@ -32,9 +34,7 @@ class Topological
         $counters = [];
 
         foreach ($graph as $node => $dependencies) {
-            if (!isset($counters[$node])) {
-                $counters[$node] = 0;
-            }
+            $counters[$node] ??= 0;
 
             foreach ($dependencies as $dependency) {
                 $counters[$dependency] = ($counters[$dependency] ?? 0) + 1;
@@ -88,9 +88,7 @@ class Topological
         $graph = [];
         foreach ($packages as $package) {
             $packageName = $package->getConfig()->getModuleXml()->getModuleName();
-            if (!isset($graph[$packageName])) {
-                $graph[$packageName] = [];
-            }
+            $graph[$packageName] ??= [];
 
             $dependencies = $package->getModuleXmlDependencies();
             foreach ($dependencies as $dependency) {
