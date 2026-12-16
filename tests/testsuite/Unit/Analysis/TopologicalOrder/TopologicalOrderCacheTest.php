@@ -4,12 +4,14 @@ declare(strict_types=1);
 
 namespace Vconnect\IntegrityChecker\Tests\Unit\Analysis\TopologicalOrder;
 
+use Invoker\InvokerInterface;
 use PHPUnit\Framework\TestCase;
 use Vconnect\IntegrityChecker\Analysis\Service\Dependencies\Scanner\DependenciesScannerInterface;
 use Vconnect\IntegrityChecker\Analysis\Service\Dependencies\Scanner\ScannerResult\ScannerResult;
 use Vconnect\IntegrityChecker\Analysis\Service\Dependencies\ScannerPool;
 use Vconnect\IntegrityChecker\Analysis\Service\TopologicalOrder;
 use Vconnect\IntegrityChecker\Application\Filesystem\DirectoryRegistry;
+use Vconnect\IntegrityChecker\Application\Framework\Events\Manager;
 use Vconnect\IntegrityChecker\Domain\Package;
 use Vconnect\IntegrityChecker\Domain\Package\Cache\ChecksumCalculator;
 
@@ -75,7 +77,8 @@ class TopologicalOrderCacheTest extends TestCase
         $package->method('getName')->willReturn('vendor/a');
         $package->method('getComposerReplacePackages')->willReturn([]);
 
-        $order = new TopologicalOrder(new ScannerPool([$scanner]), new ChecksumCalculator($toolVersion));
+        $scannerPool = new ScannerPool([$scanner], new Manager($this->createStub(InvokerInterface::class)));
+        $order = new TopologicalOrder($scannerPool, new ChecksumCalculator($toolVersion));
 
         $this->assertSame([1 => ['vendor/a' => 'vendor/a'], 2 => ['vendor/b' => 'vendor/b']], $order->analyse([$package]));
     }

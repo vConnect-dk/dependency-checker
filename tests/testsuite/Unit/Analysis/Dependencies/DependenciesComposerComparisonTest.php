@@ -4,12 +4,14 @@ declare(strict_types=1);
 
 namespace Vconnect\IntegrityChecker\Tests\Unit\Analysis\Dependencies;
 
+use Invoker\InvokerInterface;
 use PHPUnit\Framework\TestCase;
 use Vconnect\IntegrityChecker\Analysis\Service\Dependencies;
 use Vconnect\IntegrityChecker\Analysis\Service\Dependencies\DependencyInterface;
 use Vconnect\IntegrityChecker\Analysis\Service\Dependencies\Scanner\DependenciesScannerInterface;
 use Vconnect\IntegrityChecker\Analysis\Service\Dependencies\Scanner\ScannerResult\ScannerResult;
 use Vconnect\IntegrityChecker\Analysis\Service\Dependencies\ScannerPool;
+use Vconnect\IntegrityChecker\Application\Framework\Events\Manager;
 use Vconnect\IntegrityChecker\Domain\Package;
 use Vconnect\IntegrityChecker\Domain\Package\LoaderInterface;
 use Vconnect\IntegrityChecker\Domain\PackagesRegistry;
@@ -150,7 +152,8 @@ class DependenciesComposerComparisonTest extends TestCase
         $loader->method('loadPackages')->willReturn($packages);
         $registry = new PackagesRegistry($loader, $this->createStub(ComposerProvider::class));
 
-        $result = (new Dependencies(new ScannerPool([$scanner]), $registry))->analyse([$package])->current();
+        $scannerPool = new ScannerPool([$scanner], new Manager($this->createStub(InvokerInterface::class)));
+        $result = (new Dependencies($scannerPool, $registry))->analyse([$package])->current();
 
         return $result->getResult()['composer'];
     }

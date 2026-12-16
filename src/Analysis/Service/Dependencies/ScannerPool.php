@@ -26,8 +26,8 @@ class ScannerPool implements \IteratorAggregate
      * @param array<mixed> $scanners scanners from the DI configuration, validated here
      */
     public function __construct(
-        array $scanners = [],
-        private readonly ?Manager $eventsManager = null
+        array $scanners,
+        private readonly Manager $eventsManager
     ) {
         foreach ($scanners as $scanner) {
             if (!$scanner instanceof DependenciesScannerInterface) {
@@ -46,7 +46,7 @@ class ScannerPool implements \IteratorAggregate
         foreach ($this->scanners as $scanner) {
             $dependencies->mergeDependencies($scanner->lookupDependencies($package));
         }
-        $this->eventsManager?->dispatchEvent(self::EVENT_SCAN_AFTER, [
+        $this->eventsManager->dispatchEvent(self::EVENT_SCAN_AFTER, [
             'package' => $package,
             'dependencies' => $dependencies,
         ]);
