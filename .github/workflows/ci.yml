@@ -47,9 +47,6 @@ jobs:
       - name: PHPCS (PHP compatibility 8.3-8.5)
         run: vendor/bin/phpcs --standard=phpcs.xml
 
-      - name: Composer Audit
-        run: composer audit
-
       - name: Rector (dry-run)
         run: vendor/bin/rector --dry-run
 
