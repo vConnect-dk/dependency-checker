@@ -1,4 +1,5 @@
-type BaseType {
+# Original declaration (owner): documented, as Magento core declares its types
+type BaseType @doc(description: "Declared by base") {
     id: Int
     name: String
 }

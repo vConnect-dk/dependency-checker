@@ -14,13 +14,13 @@ use Vconnect\IntegrityChecker\Domain\PackagesRegistry;
  */
 class RouteMapper
 {
-    private const ROUTER_TYPE_ADMIN = 'admin';
-    private const ROUTER_TYPE_STANDARD = 'standard';
-    private const ROUTER_AREA_TYPES = [
+    private const string ROUTER_TYPE_ADMIN = 'admin';
+    private const string ROUTER_TYPE_STANDARD = 'standard';
+    private const array ROUTER_AREA_TYPES = [
         self::ROUTER_TYPE_ADMIN => MagentoArea::AREA_ADMINHTML,
         self::ROUTER_TYPE_STANDARD => MagentoArea::AREA_FRONTEND
     ];
-    private const AREAS = [
+    private const array AREAS = [
         MagentoArea::AREA_ADMINHTML,
         MagentoArea::AREA_FRONTEND
     ];
@@ -52,7 +52,7 @@ class RouteMapper
      */
     private array $actions = [];
 
-    private const RESERVED_WORDS = [
+    private const array RESERVED_WORDS = [
         'abstract' => 1,
         'and' => 1,
         'array' => 1,
@@ -128,17 +128,14 @@ class RouteMapper
     ) {
     }
 
-    public function getDependencyByRouteParams(string $path, ?string $phpFilePath = null, MagentoArea|string|null $area = null): ?string
+    public function getDependencyByRouteParams(string $path, ?string $phpFilePath = null, ?string $area = null): ?string
     {
-        if (is_string($area)) {
-            $area = MagentoArea::from($area);
-        }
-
+        $magentoArea = $area ? MagentoArea::tryFrom($area) : null;
         if ($phpFilePath && str_contains($path, '*')) {
-            return $this->processWildcardUrl($path, $phpFilePath, $area);
+            return $this->processWildcardUrl($path, $phpFilePath, $magentoArea);
         }
 
-        return $this->processStandardUrl($path, $area);
+        return $this->processStandardUrl($path, $magentoArea);
     }
 
     private function processWildcardUrl(string $urlPath, string $filePath, ?MagentoArea $area): ?string
@@ -206,7 +203,7 @@ class RouteMapper
     public function getDependency(string $routePath, ?MagentoArea $area): ?string
     {
         $routePath = strtolower($routePath);
-        $areas = $area ? [$area->value] : self::AREAS;
+        $areas = $area instanceof MagentoArea ? [$area->value] : self::AREAS;
 
         foreach ($areas as $areaName) {
             $actionsMap = $this->getActionsMap();

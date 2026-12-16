@@ -6,7 +6,7 @@ namespace Vconnect\IntegrityChecker\Analysis\Service\Dependencies\Scanner\PhpFil
 
 class DDLUsageRegexpAnalyzer
 {
-    private const REGEXP = /** @lang RegExp */
+    private const string REGEXP = /** @lang RegExp */
         '/->getTable(?:Name)?\(\s*[\'"](?<tableName>\w+)[\'"]\s*\)/';
 
     public function getTablesUsed(string $fileContent): array

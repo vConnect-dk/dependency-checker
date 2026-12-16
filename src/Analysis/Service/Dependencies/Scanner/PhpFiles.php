@@ -14,7 +14,7 @@ use Vconnect\IntegrityChecker\Domain\PackagesRegistry;
 
 class PhpFiles implements DependenciesScannerInterface
 {
-    private const FILE_MASKS = ['php', 'phtml'];
+    private const array FILE_MASKS = ['php', 'phtml'];
 
     public function __construct(
         private readonly RegExpFileAnalysis $regExpFileAnalysis,

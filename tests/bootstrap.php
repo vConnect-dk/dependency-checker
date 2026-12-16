@@ -15,12 +15,15 @@ use Vconnect\IntegrityChecker\Tests\Support\TestApplication;
 
 $sandboxPath = __DIR__ . '/sandbox';
 
-if (file_exists($sandboxPath . '/composer.json') && !is_dir($sandboxPath . '/vendor')) {
+// Install the sandbox from its committed composer.lock when vendor/ is missing (fresh clone, CI).
+// Platform reqs are ignored: the sandbox is only read by the analyzer, its code is never executed.
+if (file_exists($sandboxPath . '/composer.json') && !file_exists($sandboxPath . '/vendor/autoload.php')) {
     echo "Running composer install in sandbox..." . PHP_EOL;
-    $originalDir = getcwd();
-    chdir($sandboxPath);
-    exec('composer install --no-interaction --no-progress --no-dev', $output, $returnVar);
-    chdir($originalDir);
+    $command = sprintf(
+        'composer install --working-dir=%s --no-interaction --no-progress --no-dev --ignore-platform-reqs 2>&1',
+        escapeshellarg($sandboxPath)
+    );
+    exec($command, $output, $returnVar);
 
     if ($returnVar !== 0) {
         echo "Composer install failed in sandbox!" . PHP_EOL;

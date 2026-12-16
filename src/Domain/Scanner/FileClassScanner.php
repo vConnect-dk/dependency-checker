@@ -9,7 +9,7 @@ use Vconnect\IntegrityChecker\Exception\InvalidFileException;
 
 class FileClassScanner
 {
-    private const NAMESPACE_TOKENS = [
+    private const array NAMESPACE_TOKENS = [
         T_WHITESPACE => true,
         T_STRING => true,
         T_NS_SEPARATOR => true,
@@ -17,7 +17,7 @@ class FileClassScanner
         T_NAME_FULLY_QUALIFIED => true,
     ];
 
-    private const ALLOWED_OPEN_BRACES_TOKENS = [
+    private const array ALLOWED_OPEN_BRACES_TOKENS = [
         T_CURLY_OPEN => true,
         T_DOLLAR_OPEN_CURLY_BRACES => true,
         T_STRING_VARNAME => true

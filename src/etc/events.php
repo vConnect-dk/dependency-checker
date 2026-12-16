@@ -3,6 +3,8 @@
 declare(strict_types=1);
 
 use Vconnect\IntegrityChecker\Analysis\Service\Dependencies\Scanner\PhpFiles\RegExpFileAnalysis;
+use Vconnect\IntegrityChecker\Analysis\Service\Dependencies\ScannerPool;
+use Vconnect\IntegrityChecker\Application\Observer\Dependencies\ResolveGraphQlTypeDependencies;
 use Vconnect\IntegrityChecker\Application\Observer\PhpFilesAnalysis\CollectDbTablesUsageFromFile;
 use Vconnect\IntegrityChecker\Application\Observer\PhpFilesAnalysis\UrlRoutesCollector;
 use Vconnect\IntegrityChecker\Application\Framework\Events\ObserverInterface;
@@ -20,5 +22,8 @@ return [
     RegExpFileAnalysis::EVENT_NAME => [
         CollectDbTablesUsageFromFile::class,
         UrlRoutesCollector::class,
+    ],
+    ScannerPool::EVENT_SCAN_AFTER => [
+        ResolveGraphQlTypeDependencies::class,
     ],
 ];

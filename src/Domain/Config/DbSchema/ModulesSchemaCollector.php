@@ -80,7 +80,7 @@ class ModulesSchemaCollector
                 $candidates,
                 $tableName,
                 $tableDefinition,
-                PackagesRegistry::MAGENTO_LIBRARY
+                $this->packagesRegistry->resolvePackageName(PackagesRegistry::MAGENTO_LIBRARY)
             );
         }
 

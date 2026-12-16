@@ -12,8 +12,8 @@ use Vconnect\IntegrityChecker\Domain\PackagesRegistry;
 
 class ConfigAnalysis
 {
-    private const AMPQ_EXTENSION = 'magento/module-amqp';
-    private const MYSQLMQ_EXTENSION = 'magento/module-mysql-mq';
+    private const string AMPQ_EXTENSION = 'magento/module-amqp';
+    private const string MYSQLMQ_EXTENSION = 'magento/module-mysql-mq';
 
     public function __construct(
         private readonly PackagesRegistry $packagesRegistry
@@ -109,11 +109,11 @@ class ConfigAnalysis
             }
 
             if ($consumer['connection'] === 'amqp') {
-                $dependencies[] = self::AMPQ_EXTENSION;
+                $dependencies[] = $this->packagesRegistry->resolvePackageName(self::AMPQ_EXTENSION);
             }
 
             if ($consumer['connection'] === 'db') {
-                $dependencies[] = self::MYSQLMQ_EXTENSION;
+                $dependencies[] = $this->packagesRegistry->resolvePackageName(self::MYSQLMQ_EXTENSION);
             }
         }
 
@@ -136,11 +136,11 @@ class ConfigAnalysis
                 }
 
                 if ($connection['name'] === 'amqp') {
-                    $dependencies[] = self::AMPQ_EXTENSION;
+                    $dependencies[] = $this->packagesRegistry->resolvePackageName(self::AMPQ_EXTENSION);
                 }
 
                 if ($connection['name'] === 'db') {
-                    $dependencies[] = self::MYSQLMQ_EXTENSION;
+                    $dependencies[] = $this->packagesRegistry->resolvePackageName(self::MYSQLMQ_EXTENSION);
                 }
             }
         }

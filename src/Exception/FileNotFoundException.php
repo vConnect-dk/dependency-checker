@@ -8,7 +8,7 @@ use Throwable;
 
 class FileNotFoundException extends \Exception
 {
-    private const MESSAGE_PATTERN = 'File was not found: %s in package %s.';
+    private const string MESSAGE_PATTERN = 'File was not found: %s in package %s.';
 
     public function __construct(string $file, string $package, $message = "", $code = 0, ?Throwable $previous = null)
     {

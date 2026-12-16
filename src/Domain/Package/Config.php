@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Vconnect\IntegrityChecker\Domain\Package;
 
 use Vconnect\IntegrityChecker\Application\Filesystem\Data\FileInfo;
+use Vconnect\IntegrityChecker\Domain\MagentoDistributions;
 use Vconnect\IntegrityChecker\Domain\Package;
 use Vconnect\IntegrityChecker\Domain\Package\Config\DbSchema;
 use Vconnect\IntegrityChecker\Domain\Package\Config\ModuleXml;
@@ -15,17 +16,17 @@ use Vconnect\IntegrityChecker\Exception\FileNotFoundException;
 
 class Config
 {
-    private const DI = 'di.xml';
-    private const EXT_ATR = 'etc/extension_attributes.xml';
-    private const ADMIN_UI = 'etc/adminhtml/system.xml';
-    private const DB_SCHEMA = 'etc/db_schema.xml';
-    private const MODULE_XML = 'etc/module.xml';
-    private const QUEUE_COMMUNICATION = 'etc/communication.xml';
-    private const QUEUE_CONSUMER = 'etc/queue_consumer.xml';
-    private const QUEUE_PUBLISHER = 'etc/queue_publisher.xml';
-    private const QUEUE_TOPOLOGY = 'etc/queue_topology.xml';
-    private const GRAPHQL_SCHEMA_FILE = 'etc/schema.graphqls';
-    private const ROUTES_XML = 'routes.xml';
+    private const string DI = 'di.xml';
+    private const string EXT_ATR = 'etc/extension_attributes.xml';
+    private const string ADMIN_UI = 'etc/adminhtml/system.xml';
+    private const string DB_SCHEMA = 'etc/db_schema.xml';
+    private const string MODULE_XML = 'etc/module.xml';
+    private const string QUEUE_COMMUNICATION = 'etc/communication.xml';
+    private const string QUEUE_CONSUMER = 'etc/queue_consumer.xml';
+    private const string QUEUE_PUBLISHER = 'etc/queue_publisher.xml';
+    private const string QUEUE_TOPOLOGY = 'etc/queue_topology.xml';
+    private const string GRAPHQL_SCHEMA_FILE = 'etc/schema.graphqls';
+    private const string ROUTES_XML = 'routes.xml';
 
     private ?ModuleXml $moduleXml = null;
     private ?DbSchema $dbSchema = null;
@@ -113,7 +114,7 @@ class Config
     {
         $this->diConfig = [];
 
-        if ($this->package->getName() === PackagesRegistry::MAGENTO_LIBRARY) {
+        if (MagentoDistributions::getOriginalName($this->package) === PackagesRegistry::MAGENTO_LIBRARY) {
             $this->diConfig = $this->rootConfig->getRootDiXml();
             return;
         }

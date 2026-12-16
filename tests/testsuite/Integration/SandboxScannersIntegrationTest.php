@@ -6,9 +6,11 @@ namespace Vconnect\IntegrityChecker\Tests\Integration;
 
 use Vconnect\IntegrityChecker\Analysis\Service\Dependencies\Scanner\DbDDL;
 use Vconnect\IntegrityChecker\Analysis\Service\Dependencies\Scanner\DbSchema;
+use Vconnect\IntegrityChecker\Analysis\Service\Dependencies\Scanner\GraphQlSchema;
 use Vconnect\IntegrityChecker\Analysis\Service\Dependencies\Scanner\Layouts;
 use Vconnect\IntegrityChecker\Analysis\Service\Dependencies\Scanner\PhpFiles;
 use Vconnect\IntegrityChecker\Analysis\Service\Dependencies\Scanner\QueueConfig;
+use Vconnect\IntegrityChecker\Analysis\Service\Dependencies\Scanner\Routes;
 use Vconnect\IntegrityChecker\Analysis\Service\Dependencies\Scanner\XmlConfigFiles;
 
 /**
@@ -21,6 +23,8 @@ use Vconnect\IntegrityChecker\Analysis\Service\Dependencies\Scanner\XmlConfigFil
  *  - XmlConfigFiles (di.xml / extension_attributes / system.xml)
  *  - QueueConfig    (queue_consumer.xml connection=db + handler resolution paths)
  *  - Layouts        (layout block class / template from Base)
+ *  - GraphQlSchema   (undeclared Base type left to the after-scan resolution)
+ *  - Routes         (getUrl() to a Base route = hard)
  *  - DbDDL          (getTable() usage collected during PhpFiles event observers)
  */
 class SandboxScannersIntegrationTest extends SandboxIntegrationTestCase
@@ -111,19 +115,19 @@ class SandboxScannersIntegrationTest extends SandboxIntegrationTestCase
         $dependentHard = $this->hardDeps($scanner->lookupDependencies($dependent));
         $baseHard = $this->hardDeps($scanner->lookupDependencies($base));
 
-        // Dependent queue_consumer.xml uses connection="db" → magento/module-mysql-mq
+        // Dependent queue_consumer.xml uses connection="db" → magento/module-mysql-mq, installed as mage-os/module-mysql-mq (replace)
         $this->assertContains(
-            'magento/module-mysql-mq',
+            'mage-os/module-mysql-mq',
             $dependentHard,
-            'QueueConfig on Dependent should require magento/module-mysql-mq for connection=db. Got='
+            'QueueConfig on Dependent should require mage-os/module-mysql-mq for connection=db. Got='
             . json_encode($dependentHard)
         );
 
         // Base queue_publisher.xml publishes with connection name="db"
         $this->assertContains(
-            'magento/module-mysql-mq',
+            'mage-os/module-mysql-mq',
             $baseHard,
-            'QueueConfig on Base should require magento/module-mysql-mq for publisher connection db. Got='
+            'QueueConfig on Base should require mage-os/module-mysql-mq for publisher connection db. Got='
             . json_encode($baseHard)
         );
     }
@@ -194,5 +198,40 @@ class SandboxScannersIntegrationTest extends SandboxIntegrationTestCase
             'PhpFiles on Clean should still detect usage of testvendor/base (declared correctly elsewhere). Got hard='
             . json_encode($hard)
         );
+    }
+
+    public function testGraphQlSchemaLeavesUndeclaredTypesToTheAfterScanResolution(): void
+    {
+        /** @var GraphQlSchema $scanner */
+        $scanner = $this->container->get(GraphQlSchema::class);
+
+        // Dependent extends and uses BaseType but declares no declarer of it: nothing yet, resolved by the
+        // ScannerPool after-scan event (ScannerPoolIntegrationTest).
+        $dependent = $scanner->lookupDependencies($this->getFixturePackage(self::FIXTURE_DEPENDENT));
+        $this->assertSame([], $this->softDeps($dependent));
+        $this->assertSame([], $this->hardDeps($dependent));
+
+        // Base owns BaseType: the extension in Dependent must not make Base depend on Dependent.
+        $base = $scanner->lookupDependencies($this->getFixturePackage(self::FIXTURE_BASE));
+        $this->assertSame([], $this->softDeps($base));
+        $this->assertSame([], $this->hardDeps($base));
+    }
+
+    public function testRoutesDetectsBaseRouteFromGetUrlOnDependent(): void
+    {
+        $package = $this->getFixturePackage(self::FIXTURE_DEPENDENT);
+
+        // Routes depends on observers fired during PhpFiles analysis (getUrl calls).
+        /** @var PhpFiles $phpFiles */
+        $phpFiles = $this->container->get(PhpFiles::class);
+        $phpFiles->lookupDependencies($package);
+
+        /** @var Routes $scanner */
+        $scanner = $this->container->get(Routes::class);
+
+        // RouteCaller: getUrl('testvendor_base/base/index') resolves to Base controller.
+        $result = $scanner->lookupDependencies($package);
+        $this->assertSame([self::FIXTURE_BASE], $this->hardDeps($result));
+        $this->assertSame([], $this->softDeps($result));
     }
 }

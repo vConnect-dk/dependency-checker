@@ -14,7 +14,12 @@
       "php-http/discovery": true
     },
     "preferred-install": "dist",
-    "sort-packages": true
+    "sort-packages": true,
+    "policy": {
+      "advisories": {
+        "ignore-id": ["PKSA-f9j7-4qg7-xnh7", "PKSA-b567-hr8h-6y87"]
+      }
+    }
   },
   "require": {
     "mage-os/composer-dependency-version-audit-plugin": "4.1.0",

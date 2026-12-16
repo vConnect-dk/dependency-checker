@@ -10,9 +10,19 @@ use GraphQL\Type\Definition\Type;
 use Vconnect\IntegrityChecker\Domain\GraphQlSchema\GraphQlReader;
 use Vconnect\IntegrityChecker\Domain\PackagesRegistry;
 
-class SchemaDefinitionOwnerMapper
+/**
+ * Decides which package a package depends on for a GraphQL type.
+ *
+ * Magento merges a type declared in several modules (StoreConfig is declared by about 20 modules), so any
+ * declarer of the type satisfies the dependency. Declarers are ranked by priority rules (core sort order,
+ * type resolver, interface implementation, @doc); the top-ranked ones are the type's original declarers.
+ */
+class TypeDependencyResolver
 {
-    private ?array $ownersMap = null;
+    /**
+     * @var array<string, array<string, int>>|null type => [package => priority], best first
+     */
+    private ?array $declarersMap = null;
 
     public function __construct(
         private readonly GraphQlReader $schemaReader,
@@ -21,50 +31,80 @@ class SchemaDefinitionOwnerMapper
     }
 
     /**
-     *  We treat extending types as soft dependencies.
+     * Declarers of $type that $packageName can depend on, best first (alphabetical on equal priority). Empty when
+     * nothing is needed: the package is one of the type's original (top-ranked) declarers, or nobody else
+     * declares the type. Depending on any of the returned packages satisfies the type.
+     *
+     * @return string[]
      */
-    public function getSoftDependency(string $definitionType): ?string
+    public function getCandidates(string $type, string $packageName): array
     {
-        return $this->getOwner($definitionType);
+        $declarers = $this->getDeclarers($type);
+        if (isset($declarers[$packageName]) && $declarers[$packageName] === reset($declarers)) {
+            return [];
+        }
+        unset($declarers[$packageName]);
+
+        return array_map(strval(...), array_keys($declarers));
     }
 
     /**
-     * Implementing interfaces, using types for fields we treat as hard dependencies.
+     * Types a definition depends on: implemented interfaces and field types, without standard scalars.
+     *
+     * @return string[]
      */
-    public function getHardDependencies(string $definition): array
+    public function getTypesUsedInDefinition(string $definition): array
     {
-        $typesUsed = $this->getTypesUsedInDefinition($definition);
-
-        return array_map($this->getOwner(...), $typesUsed);
-    }
-
-    private function getOwner(string $definitionType): ?string
-    {
-        $this->ownersMap ??= $this->collectOwners();
-
-        return $this->ownersMap[$definitionType] ?? null;
-    }
-
-    private function collectOwners(): array
-    {
-        $allTypes = $this->schemaReader->getAllGraphQlTypesDefinitions();
-        $ownersMapping = [];
-        foreach ($allTypes as $type => $definitions) {
-            $candidates = new \SplPriorityQueue();
-            foreach ($definitions as $package => $definition) {
-                $candidates->insert($package, $this->prioritizeCandidate($definition, $package));
-            }
-
-            $ownersMapping[$type] = $candidates->top();
+        $types = [];
+        $ast = dot($this->parseDefinition($definition)['definitions'][0] ?? []);
+        foreach ($ast->get('interfaces', []) as $interface) {
+            $types[] = $interface['name']['value'];
         }
 
-        return $ownersMapping;
+        foreach (dot($ast->get('fields', []))->flatten() as $flattenKey => $fieldProperty) {
+            if (str_ends_with((string) $flattenKey, '.type.name.value') && !in_array($fieldProperty, Type::STANDARD_TYPE_NAMES)) {
+                $types[] = $fieldProperty;
+            }
+        }
+
+        return array_values(array_unique($types));
+    }
+
+    /**
+     * @return array<string, int> package => priority, best first; alphabetical on equal priority
+     */
+    private function getDeclarers(string $type): array
+    {
+        $this->declarersMap ??= $this->collectDeclarers();
+
+        return $this->declarersMap[$type] ?? [];
+    }
+
+    /**
+     * @return array<string, array<string, int>>
+     */
+    private function collectDeclarers(): array
+    {
+        $declarersMap = [];
+        foreach ($this->schemaReader->getAllGraphQlTypesDefinitions() as $type => $definitions) {
+            $priorities = [];
+            foreach ($definitions as $package => $definition) {
+                $priorities[$package] = $this->prioritizeCandidate($definition, (string) $package);
+            }
+            uksort(
+                $priorities,
+                fn (string $a, string $b): int => [$priorities[$b], $a] <=> [$priorities[$a], $b]
+            );
+            $declarersMap[$type] = $priorities;
+        }
+
+        return $declarersMap;
     }
 
     private function prioritizeCandidate(
         string $definition,
         string $package
-    ): ?int {
+    ): int {
         $parsedAST = $this->parseDefinition($definition);
         $priority = 0;
 
@@ -85,7 +125,6 @@ class SchemaDefinitionOwnerMapper
             $this->isInterfaceWithTypeResolver(...),
             $this->hasInterfaceImplementation(...),
             $this->hasDescription(...),
-            fn (string $package, array $parsedAST): int => 1
         ];
     }
 
@@ -134,23 +173,6 @@ class SchemaDefinitionOwnerMapper
         }
 
         return 0;
-    }
-
-    private function getTypesUsedInDefinition(string $definition): array
-    {
-        $types = [];
-        $ast = dot($this->parseDefinition($definition)['definitions'][0] ?? []);
-        foreach ($ast->get('interfaces', []) as $interface) {
-            $types[] = $interface['name']['value'];
-        }
-
-        foreach (dot($ast->get('fields', []))->flatten() as $flattenKey => $fieldProperty) {
-            if (str_ends_with((string) $flattenKey, '.type.name.value') && !in_array($fieldProperty, Type::STANDARD_TYPE_NAMES)) {
-                $types[] = $fieldProperty;
-            }
-        }
-
-        return array_unique($types);
     }
 
     private function parseDefinition(string $definition): array

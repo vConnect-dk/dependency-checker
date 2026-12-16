@@ -44,7 +44,7 @@ jobs:
       - name: Install dependencies
         run: composer install --no-interaction --prefer-dist --optimize-autoloader
 
-      - name: PHPCS (PHP compatibility 8.2-8.5)
+      - name: PHPCS (PHP compatibility 8.3-8.5)
         run: vendor/bin/phpcs --standard=phpcs.xml
 
       - name: Composer Audit

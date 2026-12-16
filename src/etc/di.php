@@ -36,7 +36,8 @@ return [
             DI\get(DbDDL::class),
             DI\get(Routes::class),
             DI\get(Layouts::class),
-        ]),
+        ])
+        ->constructorParameter('eventsManager', DI\get(Manager::class)),
     ScannerResultInterface::class => DI\create(ScannerResult::class),
     LoaderInterface::class => DI\autowire(LoaderChain::class)
         ->constructorParameter('loaders', [

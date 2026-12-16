@@ -12,11 +12,11 @@ use Vconnect\IntegrityChecker\Application\Filesystem\DirectoryRegistry;
 
 class Console implements ConsoleInterface
 {
-    private const ARG_MAGENTO_2_ROOT = 'magento2root';
-    private const ARG_WHITELIST = 'whitelist';
-    private const ARG_PACKAGE_EXPLAIN = 'explain';
-    private const ARG_NO_CACHE = 'no-cache';
-    private const ARG_HELP = 'help';
+    private const string ARG_MAGENTO_2_ROOT = 'magento2root';
+    private const string ARG_WHITELIST = 'whitelist';
+    private const string ARG_PACKAGE_EXPLAIN = 'explain';
+    private const string ARG_NO_CACHE = 'no-cache';
+    private const string ARG_HELP = 'help';
 
     public function __construct(
         private readonly CLImate $cli

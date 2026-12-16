@@ -2,21 +2,21 @@
     "name": "vconnect/integrity-checker",
     "description": "Static analysis tool for Magento 2 module packages: checks composer.json/module.xml dependency integrity and generates module disassembling roadmaps.",
     "type": "library",
-    "version": "2.13.2",
+    "version": "2.14.0",
     "license": "AGPL-3.0-only",
     "bin": [
         "bin/dependencies",
         "bin/disassembling"
     ],
     "require": {
-        "php": "~8.2.0|~8.3.0|~8.4.0|~8.5.0",
+        "php": "~8.3.0|~8.4.0|~8.5.0",
         "ext-json": "*",
         "ext-simplexml": "*",
         "ext-dom": "*",
         "ext-zlib": "*",
         "league/climate": "^3",
         "composer/composer": "^2",
-        "webonyx/graphql-php": "^15.0",
+        "webonyx/graphql-php": "^15.52.6",
         "php-di/php-di": "^7.0",
         "adbario/php-dot-notation": "^3.3"
     },

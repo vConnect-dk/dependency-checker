@@ -1,3 +1,15 @@
+2.14.0
+===========
+* [Improvement] Drop PHP 8.2 support; constraint is now ~8.3.0|~8.4.0|~8.5.0
+* [Security] Require webonyx/graphql-php ^15.52.6 (PKSA-bscj-7gr1-6y9j, GHSA-cm98-c8j7-cfgv: stack overflow via a deep chain of fragment spreads)
+* [Improvement] Support Mage-OS: declared magento/* dependencies are matched to installed mage-os/* packages through composer "replace"; missing core dependencies are suggested by their magento/* name (Mage-OS core forks get mage-os/* names)
+* [Improvement] GraphQL: a type declared by several modules is satisfied by a dependency on any of them, preferring modules already declared or found by other scanners
+* [Improvement] Packages that replace magento/* packages only to remove them (e.g. yireo/magento2-replace-*) are not treated as replacements
+* [Improvement] Cache checksum includes the tool version and source changes; the disassembling graph cache uses it too
+* [Bugfix] RouteMapper threw a ValueError for an unknown area such as "general"
+* [Bugfix] LayoutFileScanner passed the area as the PHP file path
+* [Internal] Upgrade the test sandbox to Mage-OS 4.1.0 and commit composer.lock files
+
 2.13.2
 ===========
 * [Bugfix] Fix PHP 8.1+ deprecation warning when passing null as array offset in PackagesRegistry

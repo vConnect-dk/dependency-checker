@@ -1,10 +1,13 @@
 {
   "name": "testvendor/clean",
-  "description": "Clean module with correctly declared dependencies",
+  "description": "Clean module with correctly declared dependencies (portable magento/* names, satisfied by Mage-OS replace)",
   "type": "magento2-module",
-  "license": ["OSL-3.0"],
+  "license": [
+    "OSL-3.0"
+  ],
   "require": {
-    "testvendor/base": "*"
+    "testvendor/base": "*",
+    "magento/framework": "*"
   },
   "autoload": {
     "psr-4": {
