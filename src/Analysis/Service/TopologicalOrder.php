@@ -16,7 +16,7 @@ class TopologicalOrder implements AnalyzerInterface
     /**
      * The graph also covers app/code, which the checksum does not track, so it expires after this many seconds.
      */
-    private const CACHE_LIFETIME = 300;
+    private const int CACHE_LIFETIME = 300;
 
     public function __construct(
         private readonly ScannerPool $scanners,

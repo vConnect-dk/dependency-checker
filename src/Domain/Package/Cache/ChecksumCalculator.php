@@ -12,7 +12,7 @@ use Vconnect\IntegrityChecker\Application\Filesystem\DirectoryRegistry;
 
 class ChecksumCalculator
 {
-    private const TOOL_ROOT = __DIR__ . '/../../../..';
+    private const string TOOL_ROOT = __DIR__ . '/../../../..';
 
     /**
      * @param string|null $toolVersion integrity-checker version fingerprint; computed from the tool when null

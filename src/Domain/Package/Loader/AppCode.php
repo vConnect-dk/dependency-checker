@@ -9,7 +9,7 @@ use Vconnect\IntegrityChecker\Domain\Scanner\FileSystemPackagesProvider;
 
 class AppCode implements LoaderInterface
 {
-    private const MAGENTO_LOCAL = 'app/code';
+    private const string MAGENTO_LOCAL = 'app/code';
 
     public function __construct(
         private readonly FileSystemPackagesProvider $fsScanner

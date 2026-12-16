@@ -15,7 +15,7 @@ use Vconnect\IntegrityChecker\Exception\FileNotFoundException;
 
 class Dependencies implements AnalyzerInterface
 {
-    private const ANALYSIS_SCOPE = [
+    private const array ANALYSIS_SCOPE = [
         Package::MAGENTO_PACKAGE_TYPE,
         Package::MAGENTO_LIBRARY_TYPE,
         Package::MAGENTO_COMPONENT_TYPE,

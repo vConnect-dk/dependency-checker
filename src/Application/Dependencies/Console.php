@@ -15,9 +15,9 @@ use Vconnect\IntegrityChecker\Application\Registry\DefectsState;
 
 class Console implements ConsoleInterface
 {
-    private const ARG_MAGENTO_2_ROOT = 'magento2root';
-    private const ARG_FOLDERS = 'folders';
-    private const ARG_HELP = 'help';
+    private const string ARG_MAGENTO_2_ROOT = 'magento2root';
+    private const string ARG_FOLDERS = 'folders';
+    private const string ARG_HELP = 'help';
 
     public function __construct(
         private readonly DefectsState $defectsState,

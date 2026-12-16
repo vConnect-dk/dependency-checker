@@ -12,8 +12,8 @@ use Vconnect\IntegrityChecker\Domain\PackagesRegistry;
 
 class ConfigAnalysis
 {
-    private const AMPQ_EXTENSION = 'magento/module-amqp';
-    private const MYSQLMQ_EXTENSION = 'magento/module-mysql-mq';
+    private const string AMPQ_EXTENSION = 'magento/module-amqp';
+    private const string MYSQLMQ_EXTENSION = 'magento/module-mysql-mq';
 
     public function __construct(
         private readonly PackagesRegistry $packagesRegistry

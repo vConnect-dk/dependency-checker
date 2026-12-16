@@ -1,5 +1,7 @@
 2.14.0
 ===========
+* [Improvement] Drop PHP 8.2 support; constraint is now ~8.3.0|~8.4.0|~8.5.0
+* [Security] Require webonyx/graphql-php ^15.52.6 (PKSA-bscj-7gr1-6y9j, GHSA-cm98-c8j7-cfgv: stack overflow via a deep chain of fragment spreads)
 * [Improvement] Support Mage-OS: declared magento/* dependencies are matched to installed mage-os/* packages through composer "replace"; missing core dependencies are suggested by their magento/* name (Mage-OS core forks get mage-os/* names)
 * [Improvement] GraphQL: a type declared by several modules is satisfied by a dependency on any of them, preferring modules already declared or found by other scanners
 * [Improvement] Packages that replace magento/* packages only to remove them (e.g. yireo/magento2-replace-*) are not treated as replacements

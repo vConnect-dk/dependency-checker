@@ -14,13 +14,13 @@ use Vconnect\IntegrityChecker\Domain\PackagesRegistry;
  */
 class RouteMapper
 {
-    private const ROUTER_TYPE_ADMIN = 'admin';
-    private const ROUTER_TYPE_STANDARD = 'standard';
-    private const ROUTER_AREA_TYPES = [
+    private const string ROUTER_TYPE_ADMIN = 'admin';
+    private const string ROUTER_TYPE_STANDARD = 'standard';
+    private const array ROUTER_AREA_TYPES = [
         self::ROUTER_TYPE_ADMIN => MagentoArea::AREA_ADMINHTML,
         self::ROUTER_TYPE_STANDARD => MagentoArea::AREA_FRONTEND
     ];
-    private const AREAS = [
+    private const array AREAS = [
         MagentoArea::AREA_ADMINHTML,
         MagentoArea::AREA_FRONTEND
     ];
@@ -52,7 +52,7 @@ class RouteMapper
      */
     private array $actions = [];
 
-    private const RESERVED_WORDS = [
+    private const array RESERVED_WORDS = [
         'abstract' => 1,
         'and' => 1,
         'array' => 1,

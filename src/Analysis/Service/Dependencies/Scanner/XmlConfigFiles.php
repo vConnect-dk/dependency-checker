@@ -14,7 +14,7 @@ class XmlConfigFiles implements DependenciesScannerInterface
     /**
      * Array of nodes for DOMDocument to specify dependencies as 'soft'
      */
-    private const NODE_MAP_SOFT_DEPENDENCY = [
+    private const array NODE_MAP_SOFT_DEPENDENCY = [
         'type' => ['name'],
         'preference' => [
             'type',
@@ -27,7 +27,7 @@ class XmlConfigFiles implements DependenciesScannerInterface
     /**
      * Array of nodes for DOMDocument to specify dependencies as 'hard'
      */
-    private const NODE_MAP_HARD_DEPENDENCY = [
+    private const array NODE_MAP_HARD_DEPENDENCY = [
         'extension_attributes' => ['for'],
         'attribute' => ['type'],
         XmlFileAnalysis::TEXT_NODES => [

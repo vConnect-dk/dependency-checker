@@ -15,12 +15,12 @@ namespace Vconnect\IntegrityChecker\Domain;
  */
 final class MagentoDistributions
 {
-    public const MAGENTO_VENDOR = 'magento';
+    public const string MAGENTO_VENDOR = 'magento';
 
     /**
      * Vendors whose packages replace magento/* packages one-to-one under the same short name.
      */
-    public const FORK_VENDORS = [
+    public const array FORK_VENDORS = [
         'mage-os',
     ];
 

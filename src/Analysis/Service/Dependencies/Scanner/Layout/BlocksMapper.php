@@ -11,12 +11,12 @@ use Vconnect\IntegrityChecker\Domain\Package;
 
 class BlocksMapper
 {
-    private const DEFAULT_DEPENDENCY = [
+    private const array DEFAULT_DEPENDENCY = [
         MagentoArea::AREA_FRONTEND => 'magento/module-theme',
         MagentoArea::AREA_ADMINHTML => 'magento/module-backend',
     ];
 
-    private const LAYOUT_FILE_PATTERN = /** @lang RegExp */
+    private const string LAYOUT_FILE_PATTERN = /** @lang RegExp */
         '#view/(?<area>adminhtml|frontend)/layout/\w+.xml#';
     private ?array $map = null;
     private array $layoutHandlesHierarchy = [];
